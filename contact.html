@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ElectroMart | Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="shortcut icon" href="assests/fav.svg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="modal fade" id="flipkartAuthModal" tabindex="-1"
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+
+      <!-- HEADER -->
+      <div class="modal-header border-bottom-0 pb-0">
+        <ul class="nav nav-tabs w-100" id="flipkartAuthTab" role="tablist">
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link active fw-bold" id="login-tab"
+              data-bs-toggle="tab" data-bs-target="#login-pane"
+              type="button" role="tab">Login</button>
+          </li>
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link fw-bold" id="register-tab"
+              data-bs-toggle="tab" data-bs-target="#register-pane"
+              type="button" role="tab">Register</button>
+          </li>
+           <button class="btn btn-close" data-bs-dismiss="modal"></button>
+        </ul>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body p-4">
+        <div class="tab-content">
+
+          <!-- LOGIN -->
+          <div class="tab-pane fade show active" id="login-pane">
+            <form id="loginForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="loginMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3" id="loginPasswordDiv">
+                <input type="password" class="form-control"
+                  id="loginPassword" placeholder="Password">
+              </div>
+
+              <div class="mb-3 d-none" id="loginOtpDiv">
+                <input type="number" class="form-control"
+                  id="loginOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+          <!-- REGISTER -->
+          <div class="tab-pane fade" id="register-pane">
+            <form id="registerForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regName" placeholder="Full Name" required>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3 d-none" id="regOtpDiv">
+                <input type="number" class="form-control"
+                  id="regOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">Register</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendRegOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-top-0 justify-content-between">
+        <small class="text-muted">
+          By continuing, you agree to ElectroMart Terms & Privacy Policy.
+        </small>
+        <button class="btn btn-outline-danger d-none" id="modalLogoutBtn">
+          Logout
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div id="mainContent" style="display:none;">
+<!-- Top Banner for Deals -->
+<div class="bg-warning text-dark text-center py-1 fw-bold">
+  Mega Electronics Sale! Up to 40% off. Shop Now.
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="index.html">
+      ElectroMart
+    </a>
+
+    <!-- Toggler Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Search Bar -->
+      <form class="d-flex mx-1 flex-grow-1" onsubmit="return searchProduct()">
+  <input 
+    class="form-control me-2" 
+    type="search" 
+    id="searchInput"
+    placeholder="Search for products, brands and more"
+    aria-label="Search">
+  <button class="btn btn-warning" type="submit">Search</button>
+</form>
+
+      <!-- Menu Items -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+ 
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Shop
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="shops.html">Shops</a></li>
+            <li><a class="dropdown-item" href="mobiles.html">Mobiles</a></li>
+            <li><a class="dropdown-item" href="laptops.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="gadgets.html">Gadgets</a></li>
+          </ul>
+        </li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+    Account
+  </a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="page.html">My Profile</a></li>
+    <li><a class="dropdown-item" href="page.html">Orders</a></li>
+    <li><a class="dropdown-item" href="page.html">Wishlist</a></li>
+    <li><a class="dropdown-item" href="page.html">Logout</a></li>
+  </ul>
+</li>
+
+
+        <li class="nav-item">
+          <a class="nav-link" href="details.html">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="bi bi-cart-fill fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              2
+            </span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="checkout.html">Checkout</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+  
+       <li class="nav-item">
+    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#flipkartAuthModal">
+    <i class="bi bi-person-fill me-1"></i>
+     </a>
+</li>
+  </a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+<section class="bg-primary text-white py-3">
+  <div class="container">
+    <h4 class="fw-bold mb-0">Contact Us</h4>
+    <small>Help Center • 24×7 Support</small>
+  </div>
+</section>
+
+<!-- SUPPORT OPTIONS -->
+<section class="py-4">
+  <div class="container">
+    <div class="row g-3 text-center">
+
+      <div class="col-12 col-md-4">
+        <div class="card shadow-sm p-3 h-100">
+          <i class="bi bi-headset fs-2 text-primary"></i>
+          <h6 class="fw-bold mt-2">Customer Care</h6>
+          <p class="small text-muted mb-0">+91 98765 43210</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card shadow-sm p-3 h-100">
+          <i class="bi bi-envelope fs-2 text-success"></i>
+          <h6 class="fw-bold mt-2">Email Support</h6>
+          <p class="small text-muted mb-0">support@electromart.com</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card shadow-sm p-3 h-100">
+          <i class="bi bi-chat-dots fs-2 text-warning"></i>
+          <h6 class="fw-bold mt-2">Live Chat</h6>
+          <span class="badge bg-success">24×7 Available</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM + INFO -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- CONTACT FORM -->
+      <div class="col-lg-6 col-12">
+        <div class="card shadow-sm p-4">
+
+          <h5 class="fw-bold mb-3">Write to Us</h5>
+
+          <!-- SUCCESS MESSAGE (show via JS / backend) -->
+          <div class="alert alert-success d-none">
+            <i class="bi bi-check-circle me-1"></i>
+            Message sent successfully!
+          </div>
+
+          <!-- ERROR MESSAGE -->
+          <div class="alert alert-danger d-none">
+            <i class="bi bi-x-circle me-1"></i>
+            Something went wrong. Please try again.
+          </div>
+
+          <form id="supportForm" novalidate>
+  <div class="mb-3">
+    <label class="form-label">Full Name</label>
+    <input type="text" class="form-control" id="fullName"
+           placeholder="Enter your name" required>
+    <div class="invalid-feedback">Enter a valid name.</div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" class="form-control" id="email"
+           placeholder="Enter your email" required>
+    <div class="invalid-feedback">Enter a valid email address.</div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Issue Type</label>
+    <select class="form-select" id="issue" required>
+      <option value="">Select issue</option>
+      <option>Order Related</option>
+      <option>Payment Issue</option>
+      <option>Return / Refund</option>
+      <option>Technical Issue</option>
+      <option>General Query</option>
+    </select>
+    <div class="invalid-feedback">Please select an issue type.</div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Message</label>
+    <textarea class="form-control" id="message" rows="4"
+              placeholder="Describe your issue" required></textarea>
+    <div class="invalid-feedback">Message must be at least 10 characters.</div>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100">
+    Submit Request
+  </button>
+</form>
+
+
+        </div>
+      </div>
+
+      <!-- ADDRESS + MAP -->
+      <div class="col-lg-6 col-12">
+        <div class="card shadow-sm p-4 h-100">
+
+          <h5 class="fw-bold mb-3">Office Location</h5>
+
+          <p class="small mb-2">
+            <i class="bi bi-geo-alt me-2 text-primary"></i>
+            ElectroMart Pvt Ltd,<br>
+            Hitech City, Hyderabad, Telangana – 500081
+          </p>
+
+          <p class="small mb-2">
+            <i class="bi bi-clock me-2 text-success"></i>
+            Mon – Sat | 9:00 AM – 8:00 PM
+          </p>
+
+          <p class="small mb-3">
+            <i class="bi bi-globe me-2 text-warning"></i>
+            www.electromart.com
+          </p>
+
+          <!-- GOOGLE MAP EMBED -->
+          <div class="ratio ratio-16x9 rounded overflow-hidden">
+            <iframe
+              src="https://www.google.com/maps?q=Hitech%20City%20Hyderabad&output=embed"
+              style="border:0;"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ QUICK HELP -->
+<section class="py-5">
+  <div class="container">
+    <h5 class="fw-bold mb-4 text-center">Quick Help</h5>
+
+    <div class="row g-3">
+
+      <div class="col-md-4 col-12">
+        <div class="card p-3 shadow-sm h-100">
+          <h6 class="fw-bold">Track Order</h6>
+          <p class="small text-muted mb-0">
+            Check order status from your account dashboard.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-12">
+        <div class="card p-3 shadow-sm h-100">
+          <h6 class="fw-bold">Return Product</h6>
+          <p class="small text-muted mb-0">
+            Easy returns within 7 days of delivery.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-12">
+        <div class="card p-3 shadow-sm h-100">
+          <h6 class="fw-bold">Payment Help</h6>
+          <p class="small text-muted mb-0">
+            Support for failed or pending payments.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<footer class="bg-dark text-light pt-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand Info -->
+      <div class="col-md-3">
+        <h5 class="fw-bold text-warning mb-3">
+          <i class="bi bi-lightning-charge-fill me-1"></i> ElectroMart
+        </h5>
+        <p class="small">
+          Your trusted online electronics store for smartphones, laptops, accessories,
+          and exclusive deals at the best prices.
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Customer Care -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-headset me-1"></i> Customer Care
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="footer-link">Help Center</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">How to Buy</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Track Orders</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Returns & Refunds</a></li>
+          <li><a href="#" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-grid-fill me-1"></i> Popular Categories
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">iPhone Series</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Samsung Mobiles</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Budget Phones</a></li>
+          <li class="mb-2"><a href="laptops.html" class="footer-link">Gaming Laptops</a></li>
+          <li><a href="gadgets.html" class="footer-link">Headphones & Earbuds</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-telephone-inbound me-1"></i> Contact & Support
+        </h6>
+        <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i>Hyderabad, India</p>
+        <p class="small mb-2"><i class="bi bi-envelope-fill me-2 text-warning"></i>support@electromart.com</p>
+        <p class="small mb-3"><i class="bi bi-telephone-fill me-2 text-warning"></i>+91 98765 43210</p>
+
+        <a href="#" class="btn btn-warning btn-sm w-100 fw-semibold">
+          <i class="bi bi-chat-dots-fill me-1"></i> Live Chat Support
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-secondary my-4">
+
+    <!-- Bottom Footer -->
+    <div class="row align-items-center pb-3">
+      <div class="col-md-6 text-center text-md-start small">
+        © 2025 <span class="text-warning fw-semibold">ElectroMart</span>. All Rights Reserved.
+      </div>
+
+      <div class="col-md-6 text-center text-md-end">
+        <span class="me-3 fs-4 text-primary"><i class="bi bi-credit-card"></i></span>
+        <span class="me-3 fs-4 text-success"><i class="bi bi-credit-card-2-front"></i></span>
+        <span class="me-3 fs-4 text-info"><i class="bi bi-phone"></i></span>
+        <span class="me-3 fs-4 text-warning"><i class="bi bi-wallet2"></i></span>
+        <span class="fs-4 text-light"><i class="bi bi-currency-rupee"></i></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="auth.js"></script>
+</div>
+</body>
+</html>

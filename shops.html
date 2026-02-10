@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ElectroMart | Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="shortcut icon" href="assests/fav.svg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="modal fade" id="flipkartAuthModal" tabindex="-1"
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+
+      <!-- HEADER -->
+      <div class="modal-header border-bottom-0 pb-0">
+        <ul class="nav nav-tabs w-100" id="flipkartAuthTab" role="tablist">
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link active fw-bold" id="login-tab"
+              data-bs-toggle="tab" data-bs-target="#login-pane"
+              type="button" role="tab">Login</button>
+          </li>
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link fw-bold" id="register-tab"
+              data-bs-toggle="tab" data-bs-target="#register-pane"
+              type="button" role="tab">Register</button>
+          </li>
+           <button class="btn btn-close" data-bs-dismiss="modal"></button>
+        </ul>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body p-4">
+        <div class="tab-content">
+
+          <!-- LOGIN -->
+          <div class="tab-pane fade show active" id="login-pane">
+            <form id="loginForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="loginMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3" id="loginPasswordDiv">
+                <input type="password" class="form-control"
+                  id="loginPassword" placeholder="Password">
+              </div>
+
+              <div class="mb-3 d-none" id="loginOtpDiv">
+                <input type="number" class="form-control"
+                  id="loginOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+          <!-- REGISTER -->
+          <div class="tab-pane fade" id="register-pane">
+            <form id="registerForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regName" placeholder="Full Name" required>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3 d-none" id="regOtpDiv">
+                <input type="number" class="form-control"
+                  id="regOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">Register</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendRegOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-top-0 justify-content-between">
+        <small class="text-muted">
+          By continuing, you agree to ElectroMart Terms & Privacy Policy.
+        </small>
+        <button class="btn btn-outline-danger d-none" id="modalLogoutBtn">
+          Logout
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div id="mainContent" style="display:none;">
+<div class="bg-warning text-dark text-center py-1 fw-bold">
+  Mega Electronics Sale! Up to 40% off. Shop Now.
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="index.html">
+      ElectroMart
+    </a>
+
+    <!-- Toggler Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Search Bar -->
+      <form class="d-flex mx-1 flex-grow-1" onsubmit="return searchProduct()">
+  <input 
+    class="form-control me-2" 
+    type="search" 
+    id="searchInput"
+    placeholder="Search for products, brands and more"
+    aria-label="Search">
+  <button class="btn btn-warning" type="submit">Search</button>
+</form>
+
+      <!-- Menu Items -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+ 
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Shop
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="shops.html">Shops</a></li>
+            <li><a class="dropdown-item" href="mobiles.html">Mobiles</a></li>
+            <li><a class="dropdown-item" href="laptops.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="gadgets.html">Gadgets</a></li>
+          </ul>
+        </li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+    Account
+  </a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="page.html">My Profile</a></li>
+    <li><a class="dropdown-item" href="page.html">Orders</a></li>
+    <li><a class="dropdown-item" href="page.html">Wishlist</a></li>
+    <li><a class="dropdown-item" href="page.html">Logout</a></li>
+  </ul>
+</li>
+
+
+        <li class="nav-item">
+          <a class="nav-link" href="details.html">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="bi bi-cart-fill fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              2
+            </span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="checkout.html">Checkout</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+  
+       <li class="nav-item">
+    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#flipkartAuthModal">
+    <i class="bi bi-person-fill me-1"></i>
+     </a>
+</li>
+  </a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- AMAZON-LIKE ELECTRONICS SHOP PAGE -->
+
+<!-- 1. Hero Banner -->
+<section class="py-5 bg-dark text-white">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <h2 class="fw-bold">Mega Electronics Sale</h2>
+      <p class="lead">Up to 50% off on Mobiles, Laptops, Gadgets & Accessories</p>
+      <a href="#products" class="btn btn-warning fw-bold">Shop Now</a>
+    </div>
+    <div class="text-center">
+      <i class="bi bi-tv display-1 text-warning"></i>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Top Horizontal Filters (Amazon style) -->
+<section class="py-3 bg-light border-bottom">
+  <div class="container d-flex flex-wrap align-items-center gap-2">
+    <span class="fw-bold">Sort by:</span>
+    <select class="form-select w-auto" id="sortSelect">
+      <option selected>Relevance</option>
+      <option value="Low">Price: Low to High</option>
+      <option value="High">Price: High to Low</option>
+      <option value="Newest">Newest Arrivals</option>
+      <option value="Review">Avg. Customer Review</option>
+    </select>
+
+    <span class="fw-bold ms-3">Filter by:</span>
+    <button class="btn btn-outline-secondary btn-sm filter-btn" data-category="Mobiles">Mobiles</button>
+    <button class="btn btn-outline-secondary btn-sm filter-btn" data-category="Laptops">Laptops</button>
+    <button class="btn btn-outline-secondary btn-sm filter-btn" data-category="HeadPhones">Headphones</button>
+    <button class="btn btn-outline-secondary btn-sm filter-btn" data-category="SmartWatches">Smart Watches</button>
+    <button class="btn btn-outline-secondary btn-sm filter-btn" data-category="Speakers">Speakers</button>
+  </div>
+</section>
+
+<!-- 3. Sidebar + Product Grid -->
+<section class="py-4">
+  <div class="container">
+    <div class="row">
+
+      <!-- Sidebar Filters -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3">Categories</h5>
+        <ul class="list-group mb-4">
+          <li class="list-group-item">Mobiles</li>
+          <li class="list-group-item">Laptops</li>
+          <li class="list-group-item">Cameras</li>
+          <li class="list-group-item">Headphones</li>
+          <li class="list-group-item">Smart Watches</li>
+          <li class="list-group-item">Speakers</li>
+        </ul>
+
+        <h5 class="fw-bold mb-3">Price Range</h5>
+        <input type="range" class="form-range mb-4" min="1000" max="200000" id="priceRange">
+        <h5 class="fw-bold mb-3">Brand</h5>
+        <div class="form-check">
+          <input class="form-check-input brand-filter" type="checkbox" value="" id="brand1" data-brand="Apple">
+          <label class="form-check-label" for="brand1">Apple</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input brand-filter" type="checkbox" value="" id="brand2" data-brand="Samsung">
+          <label class="form-check-label" for="brand2">Samsung</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input brand-filter" type="checkbox" value="" id="brand3" data-brand="boAt">
+          <label class="form-check-label" for="brand3">boAt</label>
+        </div>
+
+        <h5 class="fw-bold mt-4">Customer Ratings</h5>
+        <div class="form-check">
+          <input class="form-check-input rating-filter" type="checkbox" value="" id="rating4" data-rating="4">
+          <label class="form-check-label" for="rating4">4★ & above</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input rating-filter" type="checkbox" value="" id="rating3" data-rating="3">
+          <label class="form-check-label" for="rating3">3★ & above</label>
+        </div>
+      </div>
+
+      <!-- Main Product Grid -->
+      <div class="col-md-9">
+        <div class="row g-4" id="products">
+
+          <!-- Product Card -->
+          <div class="col-md-4 col-lg-3 product-card"
+          data-category="Mobiles"
+          data-brand="Apple"
+          data-price="79999"
+          data-rating="4.5"
+          data-date="2024">
+
+            <div class="card h-100 shadow-sm">
+              <img src="assests/15.jpg" class="card-img-top" alt="iPhone 15">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">iPhone 15</h6>
+                <p class="text-success fw-bold">₹79,999</p>
+                <p class="small text-muted">Apple | 128GB</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 col-lg-3 product-card"
+          data-category="Laptops"
+          data-brand="Apple"
+          data-price="109999"
+          data-rating="4.7"
+          data-date="2023">
+            <div class="card h-100 shadow-sm">
+              <img src="assests/macm2.webp" class="card-img-top" alt="MacBook Air M2">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">MacBook Air M2</h6>
+                <p class="text-success fw-bold">₹1,09,999</p>
+                <p class="small text-muted">Apple | 8GB RAM</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 col-lg-3 product-card"
+          data-category="HeadPhones"
+          data-brand="Apple"
+          data-price="24999"
+          data-rating="4.6"
+          data-date="2023">
+            <div class="card h-100 shadow-sm">
+              <img src="assests/pass.jfif" class="card-img-top" alt="AirPods Pro">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">AirPods Pro</h6>
+                <p class="text-success fw-bold">₹24,999</p>
+                <p class="small text-muted">Apple | ANC</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-4 col-lg-3 product-card"
+          data-category="Speakers"
+          data-brand="boAt"
+          data-price="3299"
+          data-rating="3.5"
+          data-date="2024">
+            <div class="card h-100 shadow-sm">
+              <img src="assests/spe3.jpg" class="card-img-top" alt="Bluetooth Speaker">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">Bluetooth Speaker</h6>
+                <p class="text-success fw-bold">₹3,299</p>
+                <p class="small text-muted">Bass Boost | Waterproof</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-3 product-card"
+          data-category="Mobiles"
+          data-brand="Samsung"
+          data-price="129999"
+          data-rating="4.5"
+          data-date="2024">
+
+            <div class="card h-100 shadow-sm">
+              <img src="assests/s26.webp" class="card-img-top" alt="iPhone 15">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">Samsung S26 Ultra</h6>
+                <p class="text-success fw-bold">₹1,29,999</p>
+                <p class="small text-muted">Samsung | 256GB</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-3 product-card"
+          data-category="Mobiles"
+          data-brand="Apple"
+          data-price="89999"
+          data-rating="4.5"
+          data-date="2024">
+
+            <div class="card h-100 shadow-sm">
+              <img src="assests/pro16.webp" class="card-img-top" alt="iPhone 15">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">iPhone 16</h6>
+                <p class="text-success fw-bold">₹89,999</p>
+                <p class="small text-muted">Apple | 128GB</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+           <div class="col-md-4 col-lg-3 product-card"
+          data-category="Mobiles"
+          data-brand="Apple"
+          data-price="139999"
+          data-rating="4.5"
+          data-date="2024">
+
+            <div class="card h-100 shadow-sm">
+              <img src="assests/17pros.avif" class="card-img-top" alt="iPhone 15">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">iPhone 17 Pro</h6>
+                <p class="text-success fw-bold">₹1,39,999</p>
+                <p class="small text-muted">Apple | 256GB</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+           <div class="col-md-4 col-lg-3 product-card"
+          data-category="Laptops"
+          data-brand="Apple"
+          data-price="129999"
+          data-rating="4.7"
+          data-date="2023">
+            <div class="card h-100 shadow-sm">
+              <img src="assests/book3.jpg" class="card-img-top" alt="MacBook Air M2">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">MacBook Air M3</h6>
+                <p class="text-success fw-bold">₹1,29,999</p>
+                <p class="small text-muted">Apple | 8GB RAM</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+           <div class="col-md-4 col-lg-3 product-card"
+          data-category="Speakers"
+          data-brand="boAt"
+          data-price="1299"
+          data-rating="3.5"
+          data-date="2024">
+            <div class="card h-100 shadow-sm">
+              <img src="assests/spe4.webp" class="card-img-top" alt="Bluetooth Speaker">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">Bluetooth Speaker</h6>
+                <p class="text-success fw-bold">₹1,299</p>
+                <p class="small text-muted">Bass Boost | Waterproof</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-3 product-card"
+          data-category="SmartWatches"
+          data-brand="Apple"
+          data-price="49999"
+          data-rating="4.5"
+          data-date="2024">
+            <div class="card h-100 shadow-sm">
+              <img src="assests/iwatch.webp" class="card-img-top" alt="Bluetooth Speaker">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">Iwatch Series 10</h6>
+                <p class="text-success fw-bold">₹49,999</p>
+                <p class="small text-muted">Bass Boost | Siri</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-3 product-card"
+          data-category="HeadPhones"
+          data-brand="boAt"
+          data-price="5999"
+          data-rating="4.0"
+          data-date="2024">
+            <div class="card h-100 shadow-sm">
+              <img src="assests/bud1.webp" class="card-img-top" alt="Bluetooth Speaker">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">boAt Earbuds</h6>
+                <p class="text-success fw-bold">₹5,999</p>
+                <p class="small text-muted">Bass Boost | Doulby Atmos</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-3 product-card"
+          data-category="SmartWatches"
+          data-brand="Samsung"
+          data-price="19999"
+          data-rating="4.3"
+          data-date="2024">
+            <div class="card h-100 shadow-sm">
+              <img src="assests/galaxy1.webp" class="card-img-top" alt="Bluetooth Speaker">
+              <div class="card-body text-center">
+                <h6 class="fw-bold">Galaxy SmartWatche</h6>
+                <p class="text-success fw-bold">₹19,999</p>
+                <p class="small text-muted">Galaxy Ai is here</p>
+                <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-3 product-card"
+         data-category="Earbuds"
+         data-brand="boAt"
+         data-price="12499"
+     data-rating="4.5"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/bud2.webp" class="card-img-top" alt="Sony Earbuds">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Sony WF-1000XM5</h6>
+      <p class="text-success fw-bold">₹12,499</p>
+      <p class="small text-muted">AI Noise Cancelling</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+   <div class="col-md-4 col-lg-3 product-card"
+     data-category="Speakers"
+     data-brand="Samsung"
+     data-price="8499"
+     data-rating="4.3"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/sam1.jpg" class="card-img-top" alt="Samsung Sound Tower">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Samsung Sound Tower</h6>
+      <p class="text-success fw-bold">₹8,499</p>
+      <p class="small text-muted">360° Party Sound</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="SmartWatches"
+     data-brand="Apple"
+     data-price="29999"
+     data-rating="4.8"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/apple1.webp" class="card-img-top" alt="Apple Watch Series 8">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Apple Watch Series 8</h6>
+      <p class="text-success fw-bold">₹29,999</p>
+      <p class="small text-muted">Health + Fitness Metrics</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+    <div class="col-md-4 col-lg-3 product-card"
+     data-category="Smartphones"
+     data-brand="Apple"
+     data-price="89999"
+     data-rating="4.8"
+     data-date="2026">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/pro1.webp" class="card-img-top" alt="iPhone 18">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">iPhone 18</h6>
+      <p class="text-success fw-bold">₹89,999</p>
+      <p class="small text-muted">A20 Bionic + OLED XDR</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+      <div class="col-md-4 col-lg-3 product-card"
+     data-category="SmartWatches"
+     data-brand="Garmin"
+     data-price="24999"
+     data-rating="4.6"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/garmin.png" class="card-img-top" alt="Garmin Fenix">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Garmin Fenix</h6>
+      <p class="text-success fw-bold">₹24,999</p>
+      <p class="small text-muted">Outdoor Sports Pro</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+<!-- iPhone 19 -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Mobiles"
+     data-brand="Apple"
+     data-price="99999"
+     data-rating="4.9"
+     data-date="2026">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/pro16.webp" class="card-img-top" alt="iPhone 19">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">iPhone 19</h6>
+      <p class="text-success fw-bold">₹99,999</p>
+      <p class="small text-muted">AI Camera + 5G Ultra</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Samsung S27 Ultra -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Mobiles"
+     data-brand="Samsung"
+     data-price="124999"
+     data-rating="4.8"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/s27.webp" class="card-img-top" alt="Samsung S27 Ultra">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Samsung Galaxy S27 Ultra</h6>
+      <p class="text-success fw-bold">₹1,24,999</p>
+      <p class="small text-muted">200MP Camera + AI Suite</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Earbuds -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="HeadPhones"
+     data-brand="Apple"
+     data-price="18999"
+     data-rating="4.7"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/bud3.png" class="card-img-top" alt="AirPods Pro 3">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Apple AirPods Pro 3</h6>
+      <p class="text-success fw-bold">₹18,999</p>
+      <p class="small text-muted">Spatial Audio + ANC</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Speaker -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Speakers"
+     data-brand="Samsung"
+     data-price="12299"
+     data-rating="4.5"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/sam3.webp" class="card-img-top" alt="Samsung Soundbar">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Samsung Soundbar</h6>
+      <p class="text-success fw-bold">₹12,299</p>
+      <p class="small text-muted">Surround Sound Pro</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Smartwatch -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="SmartWatches"
+     data-brand="Samsung"
+     data-price="24999"
+     data-rating="4.6"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/fit3.jpg" class="card-img-top" alt="Galaxy Watch 6">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Samsung Galaxy Watch 6</h6>
+      <p class="text-success fw-bold">₹24,999</p>
+      <p class="small text-muted">Health & AI Metrics</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+<!-- iPhone 19 (Variant) -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Mobiles"
+     data-brand="Apple"
+     data-price="104999"
+     data-rating="4.9"
+     data-date="2026">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/19.jpg" class="card-img-top" alt="iPhone 19 Black">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">iPhone 19 Black Edition</h6>
+      <p class="text-success fw-bold">₹1,04,999</p>
+      <p class="small text-muted">AI Boost + ProVision Camera</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Samsung S27 Ultra (Variant) -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Mobiles"
+     data-brand="Samsung"
+     data-price="129999"
+     data-rating="4.8"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/s27u.jfif" class="card-img-top" alt="Samsung S27 Ultra Black">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Samsung Galaxy S27 Ultra Black</h6>
+      <p class="text-success fw-bold">₹1,29,999</p>
+      <p class="small text-muted">AI Cam Pro + 8K Video</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Earbuds (Different) -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="HeadPhones"
+     data-brand="boAt"
+     data-price="16499"
+     data-rating="4.6"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/bose1.webp" class="card-img-top" alt="Bose QuietComfort Earbuds">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Bose QuietComfort Earbuds</h6>
+      <p class="text-success fw-bold">₹16,499</p>
+      <p class="small text-muted">Top ANC + Deep Bass</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Speaker (Different) -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Speakers"
+     data-brand="Samsung"
+     data-price="14799"
+     data-rating="4.7"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/sony1.webp" class="card-img-top" alt="Sony Extra Bass Speaker">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Sony Extra Bass Speaker</h6>
+      <p class="text-success fw-bold">₹14,799</p>
+      <p class="small text-muted">Extra Bass + Party Mode</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Smartwatch (Different) -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="SmartWatches"
+     data-brand="Apple"
+     data-price="31499"
+     data-rating="4.8"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/t1.png" class="card-img-top" alt="Apple Watch SE 2">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Apple Watch SE 2</h6>
+      <p class="text-success fw-bold">₹31,499</p>
+      <p class="small text-muted">Essential Health + Fitness</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+<!-- Samsung Galaxy Book5 Intel Core Ultra -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Laptops"
+     data-brand="Samsung"
+     data-price="77990"
+     data-rating="4.6"
+     data-date="2025">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/lap1.webp" class="card-img-top" alt="Samsung Galaxy Book5">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Samsung Galaxy Book5 Intel Core Ultra</h6>
+      <p class="text-success fw-bold">₹77,990</p>
+      <p class="small text-muted">Ultra Performance AI-Ready Laptop</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Asus Vivobook 16 Intel Core Ultra 5 -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Laptops"
+     data-brand="Asus"
+     data-price="68990"
+     data-rating="4.3"
+     data-date="2026">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/lap2.png" class="card-img-top" alt="Asus Vivobook 16">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Asus Vivobook 16 Intel Core Ultra 5</h6>
+      <p class="text-success fw-bold">₹68,990</p>
+      <p class="small text-muted">Thin & Light Copilot+ PC</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- Asus Gaming V16 -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Laptops"
+     data-brand="Asus"
+     data-price="77990"
+     data-rating="4.2"
+     data-date="2026">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/lap3.jfif" class="card-img-top" alt="Asus Gaming V16">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">Asus Gaming V16</h6>
+      <p class="text-success fw-bold">₹77,990</p>
+      <p class="small text-muted">Gaming & Performance Balance</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- HP Victus Gaming Laptop -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Laptops"
+     data-brand="HP"
+     data-price="67100"
+     data-rating="5.0"
+     data-date="2026">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/lap4.png" class="card-img-top" alt="HP Victus Gaming Laptop">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">HP Victus 12th Gen Gaming</h6>
+      <p class="text-success fw-bold">₹67,100</p>
+      <p class="small text-muted">Value Gaming Performance</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+<!-- ASUS TUF Gaming F16 -->
+<div class="col-md-4 col-lg-3 product-card"
+     data-category="Laptops"
+     data-brand="ASUS"
+     data-price="69990"
+     data-rating="3.7"
+     data-date="2026">
+  <div class="card h-100 shadow-sm">
+    <img src="assests/lap5.png" class="card-img-top" alt="ASUS TUF Gaming F16">
+    <div class="card-body text-center">
+      <h6 class="fw-bold">ASUS TUF Gaming F16</h6>
+      <p class="text-success fw-bold">₹69,990</p>
+      <p class="small text-muted">Gaming Ready with Strong Specs</p>
+      <a href="details.html" class="btn btn-outline-primary btn-sm w-100">View</a>
+    </div>
+  </div>
+</div>
+
+
+          <!-- Add more product cards similarly -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. Deals & Offers Section -->
+<section class="py-5 bg-warning text-dark">
+  <div class="container text-center">
+    <h4 class="fw-bold">Hot Deals of the Day</h4>
+    <p>Limited-time offers. Grab them before they run out!</p>
+    <div class="row g-3 mt-4">
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+          <img src="assests/ear1.jpg" class="card-img-top" alt="Earbuds Deal">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">boAt Airdopes 141</h6>
+            <p class="text-success fw-bold">₹1,499</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+          <img src="assests/watch1.jpg" class="card-img-top" alt="Smart Watch Deal">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Apple Watch Series 9</h6>
+            <p class="text-success fw-bold">₹41,999</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+          <img src="assests/i13.jpg" class="card-img-top" alt="Smart Watch Deal">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Iphone 13</h6>
+            <p class="text-success fw-bold">₹45,999</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+          <img src="assests/dellin.jpg" class="card-img-top" alt="Smart Watch Deal">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Dell XS3</h6>
+            <p class="text-success fw-bold">₹52,999</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+          <img src="assests/m223.jpg" class="card-img-top" alt="Smart Watch Deal">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Macbook M2 Air</h6>
+            <p class="text-success fw-bold">₹89,999</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+          <img src="assests/watch2.jpg" class="card-img-top" alt="Smart Watch Deal">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Galaxy Smart Watch</h6>
+            <p class="text-success fw-bold">₹43,999</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+          <img src="assests/ear5.jpg" class="card-img-top" alt="Smart Watch Deal">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Noise Ear Buds</h6>
+            <p class="text-success fw-bold">₹3,999</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+          <img src="assests/spe3.jpg" class="card-img-top" alt="Smart Watch Deal">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Sony Speaker</h6>
+            <p class="text-success fw-bold">₹2,999</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Sponsored / Recommended -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h4 class="fw-bold mb-4">Sponsored Products</h4>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/s23gray.jfif" class="card-img-top" alt="Galaxy S23">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Galaxy S23</h6>
+            <p class="text-success fw-bold">₹59,999</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/m223.jpg" class="card-img-top" alt="MacBook Air">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MacBook Air M2</h6>
+            <p class="text-success fw-bold">₹1,09,999</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/watch3.webp" class="card-img-top" alt="MacBook Air">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Bolt Smart Watch</h6>
+            <p class="text-success fw-bold">₹1,800</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/ear3.webp" class="card-img-top" alt="MacBook Air">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">boAt Ear buds</h6>
+            <p class="text-success fw-bold">₹3,500</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="bg-dark text-light pt-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand Info -->
+      <div class="col-md-3">
+        <h5 class="fw-bold text-warning mb-3">
+          <i class="bi bi-lightning-charge-fill me-1"></i> ElectroMart
+        </h5>
+        <p class="small">
+          Your trusted online electronics store for smartphones, laptops, accessories,
+          and exclusive deals at the best prices.
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Customer Care -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-headset me-1"></i> Customer Care
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="footer-link">Help Center</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">How to Buy</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Track Orders</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Returns & Refunds</a></li>
+          <li><a href="#" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-grid-fill me-1"></i> Popular Categories
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">iPhone Series</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Samsung Mobiles</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Budget Phones</a></li>
+          <li class="mb-2"><a href="laptops.html" class="footer-link">Gaming Laptops</a></li>
+          <li><a href="gadgets.html" class="footer-link">Headphones & Earbuds</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-telephone-inbound me-1"></i> Contact & Support
+        </h6>
+        <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i>Hyderabad, India</p>
+        <p class="small mb-2"><i class="bi bi-envelope-fill me-2 text-warning"></i>support@electromart.com</p>
+        <p class="small mb-3"><i class="bi bi-telephone-fill me-2 text-warning"></i>+91 98765 43210</p>
+
+        <a href="#" class="btn btn-warning btn-sm w-100 fw-semibold">
+          <i class="bi bi-chat-dots-fill me-1"></i> Live Chat Support
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-secondary my-4">
+
+    <!-- Bottom Footer -->
+    <div class="row align-items-center pb-3">
+      <div class="col-md-6 text-center text-md-start small">
+        © 2025 <span class="text-warning fw-semibold">ElectroMart</span>. All Rights Reserved.
+      </div>
+
+      <div class="col-md-6 text-center text-md-end">
+        <span class="me-3 fs-4 text-primary"><i class="bi bi-credit-card"></i></span>
+        <span class="me-3 fs-4 text-success"><i class="bi bi-credit-card-2-front"></i></span>
+        <span class="me-3 fs-4 text-info"><i class="bi bi-phone"></i></span>
+        <span class="me-3 fs-4 text-warning"><i class="bi bi-wallet2"></i></span>
+        <span class="fs-4 text-light"><i class="bi bi-currency-rupee"></i></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroMart | Product Details</title>
+  <link rel="shortcut icon" href="assests/fav.svg" type="image/x-icon">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .thumb-image { cursor: pointer; border: 1px solid #ddd; border-radius: 5px; }
+    .variant-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #ccc; cursor: pointer; }
+  </style>
+</head>
+<body>
+<div class="modal fade" id="flipkartAuthModal" tabindex="-1"
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+
+      <!-- HEADER -->
+      <div class="modal-header border-bottom-0 pb-0">
+        <ul class="nav nav-tabs w-100" id="flipkartAuthTab" role="tablist">
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link active fw-bold" id="login-tab"
+              data-bs-toggle="tab" data-bs-target="#login-pane"
+              type="button" role="tab">Login</button>
+          </li>
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link fw-bold" id="register-tab"
+              data-bs-toggle="tab" data-bs-target="#register-pane"
+              type="button" role="tab">Register</button>
+          </li>
+           <button class="btn btn-close" data-bs-dismiss="modal"></button>
+        </ul>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body p-4">
+        <div class="tab-content">
+
+          <!-- LOGIN -->
+          <div class="tab-pane fade show active" id="login-pane">
+            <form id="loginForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="loginMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3" id="loginPasswordDiv">
+                <input type="password" class="form-control"
+                  id="loginPassword" placeholder="Password">
+              </div>
+
+              <div class="mb-3 d-none" id="loginOtpDiv">
+                <input type="number" class="form-control"
+                  id="loginOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+          <!-- REGISTER -->
+          <div class="tab-pane fade" id="register-pane">
+            <form id="registerForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regName" placeholder="Full Name" required>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3 d-none" id="regOtpDiv">
+                <input type="number" class="form-control"
+                  id="regOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">Register</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendRegOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-top-0 justify-content-between">
+        <small class="text-muted">
+          By continuing, you agree to ElectroMart Terms & Privacy Policy.
+        </small>
+        <button class="btn btn-outline-danger d-none" id="modalLogoutBtn">
+          Logout
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div id="mainContent" style="display:none;">
+
+<!-- Navbar -->
+<div class="bg-warning text-dark text-center py-1 fw-bold">
+  Mega Electronics Sale! Up to 40% off. Shop Now.
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="index.html">
+      ElectroMart
+    </a>
+
+    <!-- Toggler Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Search Bar -->
+       <form class="d-flex mx-1 flex-grow-1" onsubmit="return searchProduct()">
+  <input 
+    class="form-control me-2" 
+    type="search" 
+    id="searchInput"
+    placeholder="Search for products, brands and more"
+    aria-label="Search">
+  <button class="btn btn-warning" type="submit">Search</button>
+</form>
+
+
+      <!-- Menu Items -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+ 
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Shop
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="shops.html">Shops</a></li>
+            <li><a class="dropdown-item" href="mobiles.html">Mobiles</a></li>
+            <li><a class="dropdown-item" href="laptops.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="gadgets.html">Gadgets</a></li>
+          </ul>
+        </li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+    Account
+  </a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="page.html">My Profile</a></li>
+    <li><a class="dropdown-item" href="page.html">Orders</a></li>
+    <li><a class="dropdown-item" href="page.html">Wishlist</a></li>
+    <li><a class="dropdown-item" href="page.html">Logout</a></li>
+  </ul>
+</li>
+
+
+        <li class="nav-item">
+          <a class="nav-link" href="details.html">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="bi bi-cart-fill fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              2
+            </span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="checkout.html">Checkout</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+  
+       <li class="nav-item">
+    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#flipkartAuthModal">
+    <i class="bi bi-person-fill me-1"></i>
+     </a>
+</li>
+  </a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Product Selector -->
+<section class="py-3 bg-light">
+  <div class="container">
+    <label class="fw-bold me-2">Select Product:</label>
+    <select class="form-select w-auto d-inline-block" id="productSelector"></select>
+  </div>
+</section>
+
+<!-- Product Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Left: Product Images -->
+      <div class="col-lg-6 col-md-12">
+        <div class="card shadow-sm">
+          <img src="" class="card-img-top rounded" alt="Product Image" id="mainImage">
+        </div>
+        <div class="d-flex gap-2 mt-2 justify-content-center" id="thumbContainer"></div>
+      </div>
+
+      <!-- Right: Product Info -->
+      <div class="col-lg-6 col-md-12">
+        <h4 class="fw-bold" id="productName"></h4>
+        <div class="d-flex align-items-center mb-2">
+          <span class="badge bg-success me-2" id="productRating"></span>
+          <small class="text-muted" id="productReviewsCount"></small>
+        </div>
+        <h3 class="text-success fw-bold mb-2" id="productPrice"></h3>
+        <p class="text-muted small mb-3">Inclusive of all taxes</p>
+
+        <!-- Variant Selection -->
+        <div class="mb-3">
+          <h6 class="fw-bold">Variants / Colors:</h6>
+          <div class="d-flex gap-2" id="colorButtons"></div>
+        </div>
+
+        <!-- Buy/Add to Cart Buttons -->
+        <div class="d-flex gap-2 mb-3">
+          <button class="btn btn-primary btn-lg flex-grow-1">
+            <i class="bi bi-cart-plus me-2"></i>Add to Cart
+          </button>
+          <button class="btn btn-warning btn-lg flex-grow-1">
+            Buy Now
+          </button>
+        </div>
+
+        <div class="mb-3">
+          <span class="badge bg-success">In Stock</span>
+          <span class="text-muted ms-2">Sold by: ElectroMart</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Tabs Section -->
+<section class="py-5">
+  <div class="container">
+    <ul class="nav nav-tabs mb-4 fw-semibold" id="productTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#specs">
+          <i class="bi bi-list-check me-1"></i> Specifications
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviews">
+          <i class="bi bi-star-fill me-1"></i> Reviews
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#highlights">
+          <i class="bi bi-lightning-charge-fill me-1"></i> Highlights
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#warranty">
+          <i class="bi bi-shield-check me-1"></i> Warranty
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#shipping">
+          <i class="bi bi-truck me-1"></i> Shipping
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#faq">
+          <i class="bi bi-question-circle me-1"></i> FAQs
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="specs">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle" id="specTable"></table>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="reviews">
+        <div class="row g-3" id="reviewList"></div>
+      </div>
+      <div class="tab-pane fade" id="highlights">
+        <ul class="list-group list-group-flush" id="highlightList"></ul>
+      </div>
+      <div class="tab-pane fade" id="warranty">
+        <div class="card p-3 shadow-sm" id="warrantyContent"></div>
+      </div>
+      <div class="tab-pane fade" id="shipping">
+        <div class="card p-3 shadow-sm" id="shippingContent"></div>
+      </div>
+      <div class="tab-pane fade" id="faq">
+        <div class="accordion" id="faqAccordion"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="py-5 bg-light">
+  <div class="container">
+    <h4 class="fw-bold mb-4">Frequently Bought Together</h4>
+    <div class="row g-3" id="relatedProducts">
+
+      <!-- Card 1 -->
+      <div class="col-md-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/bud5.jfif" class="card-img-top" alt="AirPods">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">AirPods Pro</h6>
+            <p class="text-success fw-bold mb-2">₹24,999</p>
+            <a href="#" class="btn btn-outline-primary btn-sm w-100">Add</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/power1.jpg" class="card-img-top" alt="Power Bank">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Power Bank 20000mAh</h6>
+            <p class="text-success fw-bold mb-2">₹1,799</p>
+            <a href="#" class="btn btn-outline-primary btn-sm w-100">Add</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/fast1.jpg" class="card-img-top" alt="Charger">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Fast Charger</h6>
+            <p class="text-success fw-bold mb-2">₹499</p>
+            <a href="#" class="btn btn-outline-primary btn-sm w-100">Add</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/case.jfif" class="card-img-top" alt="Phone Case">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">iPhone 15 Case</h6>
+            <p class="text-success fw-bold mb-2">₹999</p>
+            <a href="#" class="btn btn-outline-primary btn-sm w-100">Add</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-md-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/jas.jpg" class="card-img-top" alt="Earphones">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Wireless Earphones</h6>
+            <p class="text-success fw-bold mb-2">₹1,299</p>
+            <a href="#" class="btn btn-outline-primary btn-sm w-100">Add</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-md-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/screen.webp" class="card-img-top" alt="Screen Protector">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Screen Protector</h6>
+            <p class="text-success fw-bold mb-2">₹499</p>
+            <a href="#" class="btn btn-outline-primary btn-sm w-100">Add</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Product Description + Cards Section -->
+<section class="py-5">
+  <div class="container">
+    <h4 class="fw-bold mb-4">Product Description</h4>
+    <p class="small text-muted mb-4">
+      Explore our top products with detailed specifications, highlights, and FAQs. Click "View Details" to know more.
+    </p>
+
+    <div class="row g-3">
+      <!-- Product Card 1 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/iphone-2.jpg" class="card-img-top" alt="iPhone 15">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">iPhone 15</h6>
+            <p class="text-success fw-bold mb-2">₹79,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modal1">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/s23.jpg" class="card-img-top" alt="Samsung S23">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Samsung S23</h6>
+            <p class="text-success fw-bold mb-2">₹69,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modal2">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/11.png" class="card-img-top" alt="OnePlus 11">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">OnePlus 11</h6>
+            <p class="text-success fw-bold mb-2">₹49,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modal3">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/pixel.jpg" class="card-img-top" alt="Pixel 8">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Pixel 8</h6>
+            <p class="text-success fw-bold mb-2">₹59,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modal4">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 5 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/bud5.jfif" class="card-img-top" alt="AirPods Pro">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">AirPods Pro</h6>
+            <p class="text-success fw-bold mb-2">₹24,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modal5">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 6 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/power1.jpg" class="card-img-top" alt="Power Bank">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Power Bank 20000mAh</h6>
+            <p class="text-success fw-bold mb-2">₹1,799</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modal6">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modals for each product -->
+<!-- Modal 1: iPhone 15 -->
+<div class="modal fade" id="modal1" tabindex="-1" aria-labelledby="modal1Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modal1Label">iPhone 15 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Specs -->
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>128 GB</td></tr>
+            <tr><th>Processor</th><td>A17 Bionic</td></tr>
+            <tr><th>Battery</th><td>3349 mAh, Fast Charging</td></tr>
+          </tbody>
+        </table>
+        <!-- Highlights -->
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>48MP Camera</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Premium Glass Design</li>
+        </ul>
+        <!-- Warranty -->
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <!-- FAQs -->
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faq1">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq1Collapse">
+                Does it support 5G?
+              </button>
+            </h2>
+            <div id="faq1Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, it supports 5G connectivity.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Samsung S23 -->
+<div class="modal fade" id="modal2" tabindex="-1" aria-labelledby="modal2Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modal2Label">Samsung S23 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>256 GB</td></tr>
+            <tr><th>Processor</th><td>Snapdragon 8 Gen 2</td></tr>
+            <tr><th>Battery</th><td>3900 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>108MP Camera</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Dynamic AMOLED Display</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faq2">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2Collapse">
+                Does it support wireless charging?
+              </button>
+            </h2>
+            <div id="faq2Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, it supports wireless charging.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modal3" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modal3Label">OnePlus 11 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>128 GB</td></tr>
+            <tr><th>Processor</th><td>Snapdragon 8 Gen 2</td></tr>
+            <tr><th>Battery</th><td>5000 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>120Hz AMOLED Display</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Fast Charging 100W</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modal4" tabindex="-1" aria-labelledby="modal4Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modal4Label">Pixel 8 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>128 GB</td></tr>
+            <tr><th>Processor</th><td>Google Tensor G3</td></tr>
+            <tr><th>Battery</th><td>4350 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>AI Camera Features</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>AMOLED Display</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modal5" tabindex="-1" aria-labelledby="modal5Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modal5Label">AirPods Pro Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Type</th><td>In-Ear Wireless</td></tr>
+            <tr><th>Battery</th><td>24 Hours with Case</td></tr>
+            <tr><th>Noise Cancellation</th><td>Yes</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Active Noise Cancellation</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Spatial Audio</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal6" tabindex="-1" aria-labelledby="modal6Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modal6Label">Power Bank 20000mAh Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Capacity</th><td>20000mAh</td></tr>
+            <tr><th>Output</th><td>2 x USB-A, 1 x USB-C</td></tr>
+            <tr><th>Fast Charging</th><td>Yes, 22.5W</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Dual Device Charging</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Portable & Compact</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 1: You Might Also Like -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h4 class="fw-bold mb-4">You Might Also Like</h4>
+    <div class="row g-3" id="similarProducts">
+      <!-- Product Card 1 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/s24.jfif" class="card-img-top" alt="Samsung Galaxy">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Samsung Galaxy S24</h6>
+            <p class="text-success fw-bold mb-2">₹74,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#likeModal1">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/12.jfif" class="card-img-top" alt="OnePlus">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">OnePlus 12</h6>
+            <p class="text-success fw-bold mb-2">₹69,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#likeModal2">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/pixel9.webp" class="card-img-top" alt="Pixel 9">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Pixel 9</h6>
+            <p class="text-success fw-bold mb-2">₹64,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#likeModal3">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/pro16.webp" class="card-img-top" alt="iPhone 16">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">iPhone 16</h6>
+            <p class="text-success fw-bold mb-2">₹89,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#likeModal4">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 5 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/bud5.jfif" class="card-img-top" alt="AirPods Pro">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">AirPods Pro</h6>
+            <p class="text-success fw-bold mb-2">₹24,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#likeModal5">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 6 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/power.webp" class="card-img-top" alt="Power Bank">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Power Bank 20000mAh</h6>
+            <p class="text-success fw-bold mb-2">₹1,799</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#likeModal6">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Recently Viewed -->
+<section class="py-5">
+  <div class="container">
+    <h4 class="fw-bold mb-4">Recently Viewed</h4>
+    <div class="row g-3" id="recentlyViewed">
+      <!-- Product Card 1 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/xiaomi.jfif" class="card-img-top" alt="Xiaomi">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Xiaomi 14</h6>
+            <p class="text-success fw-bold mb-2">₹39,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#viewModal1">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/reno12.jfif" class="card-img-top" alt="Oppo">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Oppo Reno 12</h6>
+            <p class="text-success fw-bold mb-2">₹34,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#viewModal2">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/vivo90.jfif" class="card-img-top" alt="Vivo">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Vivo X90</h6>
+            <p class="text-success fw-bold mb-2">₹32,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#viewModal3">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/realmet.jfif" class="card-img-top" alt="Realme">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Realme GT</h6>
+            <p class="text-success fw-bold mb-2">₹29,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#viewModal4">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 5 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/motorla.jfif" class="card-img-top" alt="Motorola">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Motorola Edge 40</h6>
+            <p class="text-success fw-bold mb-2">₹36,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#viewModal5">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card 6 -->
+      <div class="col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <img src="assests/xperia.jpg" class="card-img-top" alt="Sony Xperia">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Sony Xperia 1 V</h6>
+            <p class="text-success fw-bold mb-2">₹79,999</p>
+            <button class="btn btn-outline-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#viewModal6">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modals for "You Might Also Like" -->
+<!-- Modal Like 1 -->
+<div class="modal fade" id="likeModal1" tabindex="-1" aria-labelledby="likeModal1Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="likeModal1Label">Samsung Galaxy S24 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>256 GB</td></tr>
+            <tr><th>Processor</th><td>Snapdragon 8 Gen 2</td></tr>
+            <tr><th>Battery</th><td>3900 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>108MP Camera</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Dynamic AMOLED Display</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqLike1">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqLike1Collapse">
+                Does it support wireless charging?
+              </button>
+            </h2>
+            <div id="faqLike1Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, it supports wireless charging.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Like 2 -->
+<div class="modal fade" id="likeModal2" tabindex="-1" aria-labelledby="likeModal2Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="likeModal2Label">OnePlus 12 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>256 GB</td></tr>
+            <tr><th>Processor</th><td>Snapdragon 8 Gen 2</td></tr>
+            <tr><th>Battery</th><td>5000 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>120Hz AMOLED Display</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Fast Charging 100W</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqLike2">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqLike2Collapse">
+                Is it 5G compatible?
+              </button>
+            </h2>
+            <div id="faqLike2Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, fully 5G compatible.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- You Might Also Like: Modal 3 -->
+<div class="modal fade" id="likeModal3" tabindex="-1" aria-labelledby="likeModal3Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="likeModal3Label">Pixel 9 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>128 GB</td></tr>
+            <tr><th>Processor</th><td>Google Tensor G3</td></tr>
+            <tr><th>Battery</th><td>4500 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>50MP Camera</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>120Hz OLED Display</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqLike3">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqLike3Collapse">
+                Does it support wireless charging?
+              </button>
+            </h2>
+            <div id="faqLike3Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, supports wireless charging up to 30W.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- You Might Also Like: Modal 4 -->
+<div class="modal fade" id="likeModal4" tabindex="-1" aria-labelledby="likeModal4Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="likeModal4Label">iPhone 16 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>512 GB</td></tr>
+            <tr><th>Processor</th><td>A18 Bionic</td></tr>
+            <tr><th>Battery</th><td>3500 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>48MP Triple Camera</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Super Retina XDR Display</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Apple Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqLike4">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqLike4Collapse">
+                Can I use Face ID with a mask?
+              </button>
+            </h2>
+            <div id="faqLike4Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, supports Face ID with mask in iOS 18.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- You Might Also Like: Modal 5 -->
+<div class="modal fade" id="likeModal5" tabindex="-1" aria-labelledby="likeModal5Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="likeModal5Label">AirPods Pro Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Type</th><td>Wireless Earbuds</td></tr>
+            <tr><th>Battery Life</th><td>6 hours (earbuds)</td></tr>
+            <tr><th>Noise Cancellation</th><td>Active Noise Cancellation</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Spatial Audio</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>MagSafe Charging</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Apple Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqLike5">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqLike5Collapse">
+                Are they sweat resistant?
+              </button>
+            </h2>
+            <div id="faqLike5Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, IPX4 water resistance included.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- You Might Also Like: Modal 6 -->
+<div class="modal fade" id="likeModal6" tabindex="-1" aria-labelledby="likeModal6Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="likeModal6Label">Power Bank 20000mAh Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Capacity</th><td>20000 mAh</td></tr>
+            <tr><th>Output</th><td>2x USB-A, 1x USB-C</td></tr>
+            <tr><th>Input</th><td>USB-C 20W</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Fast Charging</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Compact Design</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>6 Months Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqLike6">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqLike6Collapse">
+                Can it charge laptops?
+              </button>
+            </h2>
+            <div id="faqLike6Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, via USB-C PD port.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Recently Viewed: Modal 1 -->
+<div class="modal fade" id="viewModal1" tabindex="-1" aria-labelledby="viewModal1Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="viewModal1Label">Xiaomi 14 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>256 GB</td></tr>
+            <tr><th>Processor</th><td>Snapdragon 8+ Gen 2</td></tr>
+            <tr><th>Battery</th><td>5000 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>120Hz AMOLED Display</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>67W Fast Charging</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqView1">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqView1Collapse">
+                Does it support 5G?
+              </button>
+            </h2>
+            <div id="faqView1Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, fully 5G compatible.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Recently Viewed: Modal 2 -->
+<div class="modal fade" id="viewModal2" tabindex="-1" aria-labelledby="viewModal2Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="viewModal2Label">Oppo Reno 12 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>128 GB</td></tr>
+            <tr><th>Processor</th><td>Snapdragon 8 Gen 2</td></tr>
+            <tr><th>Battery</th><td>4500 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>65W Fast Charging</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>90Hz AMOLED Display</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqView2">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqView2Collapse">
+                Is it dual SIM?
+              </button>
+            </h2>
+            <div id="faqView2Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, supports dual SIM (nano + eSIM).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+<!-- Recently Viewed: Modal 3 -->
+<div class="modal fade" id="viewModal3" tabindex="-1" aria-labelledby="viewModal3Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="viewModal3Label">Samsung Galaxy S24 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>256 GB</td></tr>
+            <tr><th>Processor</th><td>Exynos 2400</td></tr>
+            <tr><th>Battery</th><td>5000 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>200MP Main Camera</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>120Hz AMOLED Display</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqView3">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqView3Collapse">
+                Does it support wireless charging?
+              </button>
+            </h2>
+            <div id="faqView3Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, supports 50W wireless charging.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Recently Viewed: Modal 4 -->
+<div class="modal fade" id="viewModal4" tabindex="-1" aria-labelledby="viewModal4Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="viewModal4Label">OnePlus 12 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>256 GB</td></tr>
+            <tr><th>Processor</th><td>Snapdragon 8 Gen 3</td></tr>
+            <tr><th>Battery</th><td>4800 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>120W Fast Charging</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>120Hz Fluid AMOLED Display</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqView4">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqView4Collapse">
+                Does it have stereo speakers?
+              </button>
+            </h2>
+            <div id="faqView4Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, dual stereo speakers are included.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Recently Viewed: Modal 5 -->
+<div class="modal fade" id="viewModal5" tabindex="-1" aria-labelledby="viewModal5Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="viewModal5Label">Vivo X100 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>128 GB</td></tr>
+            <tr><th>Processor</th><td>MediaTek Dimensity 9200+</td></tr>
+            <tr><th>Battery</th><td>4700 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>120Hz AMOLED Display</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>50MP OIS Camera</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqView5">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqView5Collapse">
+                Does it support fast charging?
+              </button>
+            </h2>
+            <div id="faqView5Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, 120W fast charging supported.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Recently Viewed: Modal 6 -->
+<div class="modal fade" id="viewModal6" tabindex="-1" aria-labelledby="viewModal6Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="viewModal6Label">Realme GT 6 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold">Specifications</h6>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Storage</th><td>256 GB</td></tr>
+            <tr><th>Processor</th><td>Snapdragon 8+ Gen 2</td></tr>
+            <tr><th>Battery</th><td>5000 mAh</td></tr>
+          </tbody>
+        </table>
+        <h6 class="fw-bold mt-3">Highlights</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>120Hz AMOLED Display</li>
+          <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>80W Fast Charging</li>
+        </ul>
+        <h6 class="fw-bold mt-3">Warranty</h6>
+        <p><i class="bi bi-shield-check text-success me-2"></i>1 Year Manufacturer Warranty</p>
+        <h6 class="fw-bold mt-3">FAQs</h6>
+        <div class="accordion" id="faqView6">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqView6Collapse">
+                Does it support gaming mode?
+              </button>
+            </h2>
+            <div id="faqView6Collapse" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes, Game Space mode is included for high performance.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+<footer class="bg-dark text-light pt-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand Info -->
+      <div class="col-md-3">
+        <h5 class="fw-bold text-warning mb-3">
+          <i class="bi bi-lightning-charge-fill me-1"></i> ElectroMart
+        </h5>
+        <p class="small">
+          Your trusted online electronics store for smartphones, laptops, accessories,
+          and exclusive deals at the best prices.
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Customer Care -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-headset me-1"></i> Customer Care
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="footer-link">Help Center</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">How to Buy</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Track Orders</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Returns & Refunds</a></li>
+          <li><a href="#" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-grid-fill me-1"></i> Popular Categories
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">iPhone Series</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Samsung Mobiles</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Budget Phones</a></li>
+          <li class="mb-2"><a href="laptops.html" class="footer-link">Gaming Laptops</a></li>
+          <li><a href="gadgets.html" class="footer-link">Headphones & Earbuds</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-telephone-inbound me-1"></i> Contact & Support
+        </h6>
+        <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i>Hyderabad, India</p>
+        <p class="small mb-2"><i class="bi bi-envelope-fill me-2 text-warning"></i>support@electromart.com</p>
+        <p class="small mb-3"><i class="bi bi-telephone-fill me-2 text-warning"></i>+91 98765 43210</p>
+
+        <a href="#" class="btn btn-warning btn-sm w-100 fw-semibold">
+          <i class="bi bi-chat-dots-fill me-1"></i> Live Chat Support
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-secondary my-4">
+
+    <!-- Bottom Footer -->
+    <div class="row align-items-center pb-3">
+      <div class="col-md-6 text-center text-md-start small">
+        © 2025 <span class="text-warning fw-semibold">ElectroMart</span>. All Rights Reserved.
+      </div>
+
+      <div class="col-md-6 text-center text-md-end">
+        <span class="me-3 fs-4 text-primary"><i class="bi bi-credit-card"></i></span>
+        <span class="me-3 fs-4 text-success"><i class="bi bi-credit-card-2-front"></i></span>
+        <span class="me-3 fs-4 text-info"><i class="bi bi-phone"></i></span>
+        <span class="me-3 fs-4 text-warning"><i class="bi bi-wallet2"></i></span>
+        <span class="fs-4 text-light"><i class="bi bi-currency-rupee"></i></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</div>
+</body>
+</html>

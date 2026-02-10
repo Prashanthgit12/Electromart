@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ElectroMart | Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="shortcut icon" href="assests/fav.svg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="modal fade" id="flipkartAuthModal" tabindex="-1"
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+
+      <!-- HEADER -->
+      <div class="modal-header border-bottom-0 pb-0">
+        <ul class="nav nav-tabs w-100" id="flipkartAuthTab" role="tablist">
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link active fw-bold" id="login-tab"
+              data-bs-toggle="tab" data-bs-target="#login-pane"
+              type="button" role="tab">Login</button>
+          </li>
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link fw-bold" id="register-tab"
+              data-bs-toggle="tab" data-bs-target="#register-pane"
+              type="button" role="tab">Register</button>
+          </li>
+           <button class="btn btn-close" data-bs-dismiss="modal"></button>
+        </ul>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body p-4">
+        <div class="tab-content">
+
+          <!-- LOGIN -->
+          <div class="tab-pane fade show active" id="login-pane">
+            <form id="loginForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="loginMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3" id="loginPasswordDiv">
+                <input type="password" class="form-control"
+                  id="loginPassword" placeholder="Password">
+              </div>
+
+              <div class="mb-3 d-none" id="loginOtpDiv">
+                <input type="number" class="form-control"
+                  id="loginOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+          <!-- REGISTER -->
+          <div class="tab-pane fade" id="register-pane">
+            <form id="registerForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regName" placeholder="Full Name" required>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3 d-none" id="regOtpDiv">
+                <input type="number" class="form-control"
+                  id="regOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">Register</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendRegOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-top-0 justify-content-between">
+        <small class="text-muted">
+          By continuing, you agree to ElectroMart Terms & Privacy Policy.
+        </small>
+        <button class="btn btn-outline-danger d-none" id="modalLogoutBtn">
+          Logout
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="mainContent" style="display:none;">
+<div class="bg-warning text-dark text-center py-1 fw-bold">
+  Mega Electronics Sale! Up to 40% off. Shop Now.
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="index.html">
+      ElectroMart
+    </a>
+
+    <!-- Toggler Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Search Bar -->
+       <form class="d-flex mx-1 flex-grow-1" onsubmit="return searchProduct()">
+  <input 
+    class="form-control me-2" 
+    type="search" 
+    id="searchInput"
+    placeholder="Search for products, brands and more"
+    aria-label="Search">
+  <button class="btn btn-warning" type="submit">Search</button>
+</form>
+
+
+      <!-- Menu Items -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+ 
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Shop
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="shops.html">Shops</a></li>
+            <li><a class="dropdown-item" href="mobiles.html">Mobiles</a></li>
+            <li><a class="dropdown-item" href="laptops.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="gadgets.html">Gadgets</a></li>
+          </ul>
+        </li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+    Account
+  </a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="page.html">My Profile</a></li>
+    <li><a class="dropdown-item" href="page.html">Orders</a></li>
+    <li><a class="dropdown-item" href="page.html">Wishlist</a></li>
+    <li><a class="dropdown-item" href="page.html">Logout</a></li>
+  </ul>
+</li>
+
+
+        <li class="nav-item">
+          <a class="nav-link" href="details.html">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="bi bi-cart-fill fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              2
+            </span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="checkout.html">Checkout</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+  
+       <li class="nav-item">
+    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#flipkartAuthModal">
+    <i class="bi bi-person-fill me-1"></i>
+     </a>
+</li>
+  </a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold mb-4">My Account</h3>
+    <div class="row">
+
+      <!-- Left Sidebar -->
+      <div class="col-lg-3 mb-4">
+        <div class="card shadow-sm">
+          <div class="list-group list-group-flush">
+            <a href="#profile" class="list-group-item list-group-item-action active">
+              Profile Info
+            </a>
+            <a href="#orders" class="list-group-item list-group-item-action">
+              Orders
+            </a>
+            <a href="#wishlist" class="list-group-item list-group-item-action">
+              Wishlist
+            </a>
+            <a href="#address" class="list-group-item list-group-item-action">
+              Address Book
+            </a>
+            <a href="#payments" class="list-group-item list-group-item-action">
+              Payment Methods
+            </a>
+            <a href="#settings" class="list-group-item list-group-item-action">
+              Settings
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div class="col-lg-9">
+
+        <!-- Profile Info -->
+        <div id="profile" class="mb-4">
+          <div class="card shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Profile Information</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Name</label>
+                <input type="text" class="form-control" value="John Doe">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Email</label>
+                <input type="email" class="form-control" value="johndoe@example.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Mobile Number</label>
+                <input type="text" class="form-control" value="+91 9876543210">
+              </div>
+              <div class="col-md-6 d-flex align-items-end">
+                <button class="btn btn-primary w-100">Update Profile</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div id="orders" class="mb-4">
+          <div class="card shadow-sm p-4">
+            <h5 class="fw-bold mb-3">My Orders</h5>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#123456</td>
+                    <td>iPhone 15</td>
+                    <td><span class="badge bg-success">Delivered</span></td>
+                    <td>2025-12-20</td>
+                    <td>₹79,999</td>
+                    <td><a href="#" class="btn btn-outline-primary btn-sm">View</a></td>
+                  </tr>
+                  <tr>
+                    <td>#123457</td>
+                    <td>MacBook Air M2</td>
+                    <td><span class="badge bg-warning text-dark">Shipped</span></td>
+                    <td>2025-12-18</td>
+                    <td>₹1,09,999</td>
+                    <td><a href="#" class="btn btn-outline-primary btn-sm">View</a></td>
+                  </tr>
+                  <tr>
+                    <td>#123458</td>
+                    <td>AirPods Pro</td>
+                    <td><span class="badge bg-info text-dark">Processing</span></td>
+                    <td>2025-12-17</td>
+                    <td>₹24,999</td>
+                    <td><a href="#" class="btn btn-outline-primary btn-sm">View</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wishlist Section -->
+        <div id="wishlist" class="mb-4">
+          <div class="card shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Wishlist</h5>
+            <div class="row g-3">
+              <div class="col-md-3">
+                <div class="card shadow-sm h-100">
+                  <img src="assests/i14s.webp" class="card-img-top" alt="iPhone 14">
+                  <div class="card-body text-center">
+                    <h6 class="fw-bold">iPhone 14</h6>
+                    <p class="text-success fw-bold mb-2">₹64,999</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm w-100">Move to Cart</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card shadow-sm h-100">
+                  <img src="assests/s23gray.jfif" class="card-img-top" alt="Galaxy S23">
+                  <div class="card-body text-center">
+                    <h6 class="fw-bold">Galaxy S23</h6>
+                    <p class="text-success fw-bold mb-2">₹59,999</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm w-100">Move to Cart</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card shadow-sm h-100">
+                  <img src="assests/book3.webp" class="card-img-top" alt="MacBook Air M2">
+                  <div class="card-body text-center">
+                    <h6 class="fw-bold">MacBook Air M2</h6>
+                    <p class="text-success fw-bold mb-2">₹1,09,999</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm w-100">Move to Cart</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card shadow-sm h-100">
+                  <img src="assests/bud5.jfif" class="card-img-top" alt="AirPods Pro">
+                  <div class="card-body text-center">
+                    <h6 class="fw-bold">AirPods Pro</h6>
+                    <p class="text-success fw-bold mb-2">₹24,999</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm w-100">Move to Cart</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Address Book Section -->
+        <div id="address" class="mb-4">
+          <div class="card shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Address Book</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="border p-3 rounded">
+                  <p class="mb-1"><strong>John Doe</strong></p>
+                  <p class="mb-1">123, MG Road, Bangalore</p>
+                  <p class="mb-1">Karnataka - 560001</p>
+                  <p class="mb-1">Phone: +91 9876543210</p>
+                  <a href="#" class="btn btn-outline-primary btn-sm mt-2">Edit</a>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="border p-3 rounded">
+                  <p class="mb-1"><strong>Jane Smith</strong></p>
+                  <p class="mb-1">45, Park Street, Kolkata</p>
+                  <p class="mb-1">West Bengal - 700016</p>
+                  <p class="mb-1">Phone: +91 9876543211</p>
+                  <a href="#" class="btn btn-outline-primary btn-sm mt-2">Edit</a>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-success mt-3">Add New Address</button>
+          </div>
+        </div>
+
+        <!-- Payment Methods Section -->
+        <div id="payments" class="mb-4">
+          <div class="card shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Payment Methods</h5>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="border p-3 rounded text-center">
+                  <i class="bi bi-credit-card fs-1 text-primary mb-2"></i>
+                  <p class="fw-bold mb-0">Credit / Debit Card</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="border p-3 rounded text-center">
+                  <i class="bi bi-wallet2 fs-1 text-success mb-2"></i>
+                  <p class="fw-bold mb-0">Wallets</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="border p-3 rounded text-center">
+                  <i class="bi bi-bank fs-1 text-warning mb-2"></i>
+                  <p class="fw-bold mb-0">Net Banking</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="mb-4">
+          <div class="card shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Settings</h5>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="newsletter">
+              <label class="form-check-label" for="newsletter">Subscribe to promotional emails</label>
+            </div>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="notifications">
+              <label class="form-check-label" for="notifications">Enable order notifications</label>
+            </div>
+            <button class="btn btn-primary mt-3">Save Settings</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+<footer class="bg-dark text-light pt-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand Info -->
+      <div class="col-md-3">
+        <h5 class="fw-bold text-warning mb-3">
+          <i class="bi bi-lightning-charge-fill me-1"></i> ElectroMart
+        </h5>
+        <p class="small">
+          Your trusted online electronics store for smartphones, laptops, accessories,
+          and exclusive deals at the best prices.
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Customer Care -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-headset me-1"></i> Customer Care
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="footer-link">Help Center</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">How to Buy</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Track Orders</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Returns & Refunds</a></li>
+          <li><a href="#" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+     <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-grid-fill me-1"></i> Popular Categories
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">iPhone Series</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Samsung Mobiles</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Budget Phones</a></li>
+          <li class="mb-2"><a href="laptops.html" class="footer-link">Gaming Laptops</a></li>
+          <li><a href="gadgets.html" class="footer-link">Headphones & Earbuds</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-telephone-inbound me-1"></i> Contact & Support
+        </h6>
+        <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i>Hyderabad, India</p>
+        <p class="small mb-2"><i class="bi bi-envelope-fill me-2 text-warning"></i>support@electromart.com</p>
+        <p class="small mb-3"><i class="bi bi-telephone-fill me-2 text-warning"></i>+91 98765 43210</p>
+
+        <a href="#" class="btn btn-warning btn-sm w-100 fw-semibold">
+          <i class="bi bi-chat-dots-fill me-1"></i> Live Chat Support
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-secondary my-4">
+
+    <!-- Bottom Footer -->
+    <div class="row align-items-center pb-3">
+      <div class="col-md-6 text-center text-md-start small">
+        © 2025 <span class="text-warning fw-semibold">ElectroMart</span>. All Rights Reserved.
+      </div>
+
+      <div class="col-md-6 text-center text-md-end">
+        <span class="me-3 fs-4 text-primary"><i class="bi bi-credit-card"></i></span>
+        <span class="me-3 fs-4 text-success"><i class="bi bi-credit-card-2-front"></i></span>
+        <span class="me-3 fs-4 text-info"><i class="bi bi-phone"></i></span>
+        <span class="me-3 fs-4 text-warning"><i class="bi bi-wallet2"></i></span>
+        <span class="fs-4 text-light"><i class="bi bi-currency-rupee"></i></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+<script src="account.js"></script>
+</div>
+</body>
+</html>

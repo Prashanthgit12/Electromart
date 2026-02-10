@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ElectroMart | Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="shortcut icon" href="assests/fav.svg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="modal fade" id="flipkartAuthModal" tabindex="-1"
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+
+      <!-- HEADER -->
+      <div class="modal-header border-bottom-0 pb-0">
+        <ul class="nav nav-tabs w-100" id="flipkartAuthTab" role="tablist">
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link active fw-bold" id="login-tab"
+              data-bs-toggle="tab" data-bs-target="#login-pane"
+              type="button" role="tab">Login</button>
+          </li>
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link fw-bold" id="register-tab"
+              data-bs-toggle="tab" data-bs-target="#register-pane"
+              type="button" role="tab">Register</button>
+          </li>
+           <button class="btn btn-close" data-bs-dismiss="modal"></button>
+        </ul>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body p-4">
+        <div class="tab-content">
+
+          <!-- LOGIN -->
+          <div class="tab-pane fade show active" id="login-pane">
+            <form id="loginForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="loginMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3" id="loginPasswordDiv">
+                <input type="password" class="form-control"
+                  id="loginPassword" placeholder="Password">
+              </div>
+
+              <div class="mb-3 d-none" id="loginOtpDiv">
+                <input type="number" class="form-control"
+                  id="loginOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+          <!-- REGISTER -->
+          <div class="tab-pane fade" id="register-pane">
+            <form id="registerForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regName" placeholder="Full Name" required>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3 d-none" id="regOtpDiv">
+                <input type="number" class="form-control"
+                  id="regOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">Register</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendRegOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-top-0 justify-content-between">
+        <small class="text-muted">
+          By continuing, you agree to ElectroMart Terms & Privacy Policy.
+        </small>
+        <button class="btn btn-outline-danger d-none" id="modalLogoutBtn">
+          Logout
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div id="mainContent" style="display:none;">
+<div class="bg-warning text-dark text-center py-1 fw-bold">
+  Mega Electronics Sale! Up to 40% off. Shop Now.
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="index.html">
+      ElectroMart
+    </a>
+
+    <!-- Toggler Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Search Bar -->
+       <form class="d-flex mx-1 flex-grow-1" onsubmit="return searchProduct()">
+  <input 
+    class="form-control me-2" 
+    type="search" 
+    id="searchInput"
+    placeholder="Search for products, brands and more"
+    aria-label="Search">
+  <button class="btn btn-warning" type="submit">Search</button>
+</form>
+
+
+      <!-- Menu Items -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+ 
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Shop
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="shops.html">Shops</a></li>
+            <li><a class="dropdown-item" href="mobiles.html">Mobiles</a></li>
+            <li><a class="dropdown-item" href="laptops.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="gadgets.html">Gadgets</a></li>
+          </ul>
+        </li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+    Account
+  </a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="page.html">My Profile</a></li>
+    <li><a class="dropdown-item" href="page.html">Orders</a></li>
+    <li><a class="dropdown-item" href="page.html">Wishlist</a></li>
+    <li><a class="dropdown-item" href="page.html">Logout</a></li>
+  </ul>
+</li>
+
+
+        <li class="nav-item">
+          <a class="nav-link" href="details.html">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="bi bi-cart-fill fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              2
+            </span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="checkout.html">Checkout</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+  
+       <li class="nav-item">
+    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#flipkartAuthModal">
+    <i class="bi bi-person-fill me-1"></i>
+     </a>
+</li>
+  </a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+  <section class="bg-dark text-white py-4">
+  <div class="container text-center">
+    <h2 class="fw-bold">Mobile Phones</h2>
+    <p class="mb-0">Latest smartphones at best prices</p>
+  </div>
+</section>
+<section class="py-5" id="iphone">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">iPhone Series</h3>
+
+    <div class="row g-4 text-center">
+
+      <!-- iPhone 11 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/i11.jpg" class="card-img-top mobile-img" alt="iPhone 11">
+          <div class="card-body">
+            <h6 class="fw-bold">iPhone 11</h6>
+            <p class="text-muted mb-1">64 GB | Black</p>
+            <p class="text-success fw-bold mb-1">₹39,999</p>
+            <p class="small text-warning mb-2">★★★★☆</p>
+            <a href="#"
+   class="btn btn-primary btn-sm w-100 buy-btn"
+   data-bs-toggle="modal"
+   data-bs-target="#productModal"
+   data-product="iPhone 11"
+   data-price="39999">
+   Buy Now
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone 12 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/i12.webp" class="card-img-top mobile-img" alt="iPhone 12">
+          <div class="card-body">
+            <h6 class="fw-bold">iPhone 12</h6>
+            <p class="text-muted mb-1">128 GB | Blue</p>
+            <p class="text-success fw-bold mb-1">₹49,999</p>
+            <p class="small text-warning mb-2">★★★★☆</p>
+            <a href="#"
+   class="btn btn-primary btn-sm w-100 buy-btn"
+   data-bs-toggle="modal"
+   data-bs-target="#productModal"
+   data-product="iPhone 12"
+   data-price="49999">
+   Buy Now
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone 13 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/i13.jpg" class="card-img-top mobile-img" alt="iPhone 13">
+          <div class="card-body">
+            <h6 class="fw-bold">iPhone 13</h6>
+            <p class="text-muted mb-1">128 GB | Midnight</p>
+            <p class="text-success fw-bold mb-1">₹59,999</p>
+            <p class="small text-warning mb-2">★★★★★</p>
+            <a href="#"
+   class="btn btn-primary btn-sm w-100 buy-btn"
+   data-bs-toggle="modal"
+   data-bs-target="#productModal"
+   data-product="iPhone 13"
+   data-price="59999">
+   Buy Now
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone 13 Pro -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/13pro.jpg" class="card-img-top mobile-img" alt="iPhone 13 Pro">
+          <div class="card-body">
+            <h6 class="fw-bold">iPhone 13 Pro</h6>
+            <p class="text-muted mb-1">256 GB | Silver</p>
+            <p class="text-success fw-bold mb-1">₹69,999</p>
+            <p class="small text-warning mb-2">★★★★★</p>
+           <a href="#"
+   class="btn btn-primary btn-sm w-100 buy-btn"
+   data-bs-toggle="modal"
+   data-bs-target="#productModal"
+   data-product="iPhone 13 Pro"
+   data-price="69999">
+   Buy Now
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone 14 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/iphobe14.webp" class="card-img-top mobile-img" alt="iPhone 14">
+          <div class="card-body">
+            <h6 class="fw-bold">iPhone 14</h6>
+            <p class="text-muted mb-1">128 GB | Purple</p>
+            <p class="text-success fw-bold mb-1">₹64,999</p>
+            <p class="small text-warning mb-2">★★★★☆</p>
+           <a href="#"
+   class="btn btn-primary btn-sm w-100 buy-btn"
+   data-bs-toggle="modal"
+   data-bs-target="#productModal"
+   data-product="iPhone 14"
+   data-price="64999">
+   Buy Now
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone 14 Pro -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/pro14.jpg" class="card-img-top mobile-img" alt="iPhone 14 Pro">
+          <div class="card-body">
+            <h6 class="fw-bold">iPhone 14 Pro</h6>
+            <p class="text-muted mb-1">256 GB | Gold</p>
+            <p class="text-success fw-bold mb-1">₹74,999</p>
+            <p class="small text-warning mb-2">★★★★★</p>
+            <a href="#"
+   class="btn btn-primary btn-sm w-100 buy-btn"
+   data-bs-toggle="modal"
+   data-bs-target="#productModal"
+   data-product="iPhone 14 Pro"
+   data-price="74999">
+   Buy Now
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone 15 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/i15s.webp" class="card-img-top mobile-img" alt="iPhone 15">
+          <div class="card-body">
+            <h6 class="fw-bold">iPhone 15</h6>
+            <p class="text-muted mb-1">128 GB | Green</p>
+            <p class="text-success fw-bold mb-1">₹79,999</p>
+            <p class="small text-warning mb-2">★★★★★</p>
+           <a href="#"
+   class="btn btn-primary btn-sm w-100 buy-btn"
+   data-bs-toggle="modal"
+   data-bs-target="#productModal"
+   data-product="iPhone 15"
+   data-price="79999">
+   Buy Now
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone 15 Pro -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/15pro.webp" class="card-img-top mobile-img" alt="iPhone 15 Pro">
+          <div class="card-body">
+            <h6 class="fw-bold">iPhone 15 Pro</h6>
+            <p class="text-muted mb-1">256 GB | Titanium</p>
+            <p class="text-success fw-bold mb-1">₹89,999</p>
+            <p class="small text-warning mb-2">★★★★★</p>
+           <a href="#"
+   class="btn btn-primary btn-sm w-100 buy-btn"
+   data-bs-toggle="modal"
+   data-bs-target="#productModal"
+   data-product="iPhone 15 Pro"
+   data-price="89999">
+   Buy Now
+</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="modal fade" id="productModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4">
+
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title" id="modalProductName"></h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <h6 class="fw-bold mb-2 text-success">
+          Price: ₹<span id="modalProductPrice"></span>
+        </h6>
+
+        <form class="needs-validation product-form"
+              novalidate>
+
+          <input type="hidden" id="hiddenProduct">
+          <input type="hidden" id="hiddenPrice">
+
+          <div class="mb-2">
+            <label>Name</label>
+            <input type="text" class="form-control" name="name" required>
+            <div class="invalid-feedback">Name required</div>
+          </div>
+
+          <div class="mb-2">
+            <label>Email</label>
+            <input type="email" class="form-control" name="email" required>
+            <div class="invalid-feedback">Valid email required</div>
+          </div>
+
+          <div class="mb-2">
+            <label>Mobile</label>
+            <input type="tel" class="form-control" name="mobile"
+                   pattern="[6-9][0-9]{9}" required>
+            <div class="invalid-feedback">Valid mobile required</div>
+          </div>
+
+          <div class="mb-3">
+            <label>Address</label>
+            <textarea class="form-control" name="address" required></textarea>
+            <div class="invalid-feedback">Address required</div>
+          </div>
+
+          <button class="btn btn-success w-100" type="submit">
+            Confirm Order
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+<section class="py-5 bg-light" id="samsung">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Samsung Mobiles</h3>
+
+    <div class="row g-4 text-center">
+
+      <!-- Card 1: Galaxy A14 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/gak.webp" class="card-img-top mobile-img" alt="Samsung Galaxy A14">
+          <div class="card-body">
+            <h6 class="fw-bold">Galaxy A14</h6>
+            <p class="text-muted mb-1">64 GB | Black</p>
+            <p class="text-success fw-bold mb-2">₹14,999</p>
+            <p class="small text-warning mb-2">★★★★☆</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#detailsA14">View Details</button>
+              <button class="btn btn-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#buyA14">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Galaxy M14 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/M14.webp" class="card-img-top mobile-img" alt="Samsung Galaxy M14">
+          <div class="card-body">
+            <h6 class="fw-bold">Galaxy M14</h6>
+            <p class="text-muted mb-1">128 GB | Blue</p>
+            <p class="text-success fw-bold mb-2">₹16,999</p>
+            <p class="small text-warning mb-2">★★★★☆</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#detailsM14">View Details</button>
+              <button class="btn btn-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#buyM14">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Galaxy A34 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/A34.webp" class="card-img-top mobile-img" alt="Samsung Galaxy A34">
+          <div class="card-body">
+            <h6 class="fw-bold">Galaxy A34</h6>
+            <p class="text-muted mb-1">128 GB | Silver</p>
+            <p class="text-success fw-bold mb-2">₹28,999</p>
+            <p class="small text-warning mb-2">★★★★☆</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#detailsA34">View Details</button>
+              <button class="btn btn-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#buyA34">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Galaxy M34 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/m322.webp" class="card-img-top mobile-img" alt="Samsung Galaxy M34">
+          <div class="card-body">
+            <h6 class="fw-bold">Galaxy M34</h6>
+            <p class="text-muted mb-1">256 GB | Green</p>
+            <p class="text-success fw-bold mb-2">₹30,999</p>
+            <p class="small text-warning mb-2">★★★★☆</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#detailsM34">View Details</button>
+              <button class="btn btn-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#buyM34">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Galaxy S21 FE -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/f21.jpg" class="card-img-top mobile-img" alt="Samsung Galaxy S21 FE">
+          <div class="card-body">
+            <h6 class="fw-bold">Galaxy S21 FE</h6>
+            <p class="text-muted mb-1">128 GB | Black</p>
+            <p class="text-success fw-bold mb-2">₹39,999</p>
+            <p class="small text-warning mb-2">★★★★☆</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#detailsS21FE">View Details</button>
+              <button class="btn btn-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#buyS21FE">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Galaxy S22 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/s222.jpg" class="card-img-top mobile-img" alt="Samsung Galaxy S22">
+          <div class="card-body">
+            <h6 class="fw-bold">Galaxy S22</h6>
+            <p class="text-muted mb-1">128 GB | White</p>
+            <p class="text-success fw-bold mb-2">₹49,999</p>
+            <p class="small text-warning mb-2">★★★★☆</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#detailsS22">View Details</button>
+              <button class="btn btn-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#buyS22">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7: Galaxy S23 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/s23gray.jfif" class="card-img-top mobile-img" alt="Samsung Galaxy S23">
+          <div class="card-body">
+            <h6 class="fw-bold">Galaxy S23</h6>
+            <p class="text-muted mb-1">256 GB | Gray</p>
+            <p class="text-success fw-bold mb-2">₹59,999</p>
+            <p class="small text-warning mb-2">★★★★★</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#detailsS23">View Details</button>
+              <button class="btn btn-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#buyS23">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8: Galaxy Z Fold -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/fold.jpg" class="card-img-top mobile-img" alt="Samsung Galaxy Z Fold">
+          <div class="card-body">
+            <h6 class="fw-bold">Galaxy Z Fold</h6>
+            <p class="text-muted mb-1">512 GB | Silver</p>
+            <p class="text-success fw-bold mb-2">₹1,29,999</p>
+            <p class="small text-warning mb-2">★★★★★</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#detailsZFold">View Details</button>
+              <button class="btn btn-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#buyZFold">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MODALS ==================== -->
+<!-- Galaxy A14 Modals -->
+<div class="modal fade" id="detailsA14" tabindex="-1" aria-labelledby="detailsA14Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="detailsA14Label">Galaxy A14 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-start">
+        <p><strong>Storage:</strong> 64 GB</p>
+        <p><strong>Color:</strong> Black</p>
+        <p><strong>Display:</strong> 6.5-inch AMOLED</p>
+        <p><strong>Camera:</strong> 50 MP + 5 MP Dual</p>
+        <p><strong>Battery:</strong> 5000 mAh</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="buyA14" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Buy Galaxy A14</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-start">
+        <p>Purchase <strong>Galaxy M14</strong> for <strong>₹16,999</strong></p>
+
+        <form class="buy-form"
+              data-product="Galaxy A14"
+              data-price="14999"
+              novalidate>
+
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" name="qty" value="1" min="1" required>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm confirm-buy">Confirm Buy</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Galaxy M14 Modals -->
+<div class="modal fade" id="detailsM14" tabindex="-1" aria-labelledby="detailsM14Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="detailsM14Label">Galaxy M14 Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-start">
+        <p><strong>Storage:</strong> 128 GB</p>
+        <p><strong>Color:</strong> Blue</p>
+        <p><strong>Display:</strong> 6.6-inch AMOLED</p>
+        <p><strong>Camera:</strong> 48 MP + 8 MP Dual</p>
+        <p><strong>Battery:</strong> 6000 mAh</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="buyM14" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Buy Galaxy M14</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-start">
+        <p>Purchase <strong>Galaxy A14</strong> for <strong>₹16,999</strong></p>
+
+        <form class="buy-form"
+              data-product="Galaxy M14"
+              data-price="16999"
+              novalidate>
+
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" name="qty" value="1" min="1" required>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm confirm-buy">Confirm Buy</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Galaxy A34 Modals -->
+<div class="modal fade" id="detailsA34" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title fw-bold">Galaxy A34 Details</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body text-start">
+      <p><strong>Storage:</strong> 128 GB</p>
+      <p><strong>Color:</strong> Silver</p>
+      <p><strong>Display:</strong> 6.6-inch AMOLED</p>
+      <p><strong>Camera:</strong> 48 MP + 8 MP Dual</p>
+      <p><strong>Battery:</strong> 5000 mAh</p>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="buyA34" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Buy Galaxy A34</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-start">
+        <p>Purchase <strong>Galaxy A34</strong> for <strong>₹28,999</strong></p>
+
+        <form class="buy-form"
+              data-product="Galaxy A34"
+              data-price="28999"
+              novalidate>
+
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" name="qty" value="1" min="1" required>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm confirm-buy">Confirm Buy</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Galaxy M34 Modals -->
+<div class="modal fade" id="detailsM34" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title fw-bold">Galaxy M34 Details</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body text-start">
+      <p><strong>Storage:</strong> 256 GB</p>
+      <p><strong>Color:</strong> Green</p>
+      <p><strong>Display:</strong> 6.6-inch AMOLED</p>
+      <p><strong>Camera:</strong> 50 MP + 12 MP Dual</p>
+      <p><strong>Battery:</strong> 6000 mAh</p>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="buyM34" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Buy Galaxy M34</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-start">
+        <p>Purchase <strong>Galaxy M34</strong> for <strong>₹30,999</strong></p>
+
+        <form class="buy-form"
+              data-product="Galaxy M34"
+              data-price="30999"
+              novalidate>
+
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" name="qty" value="1" min="1" required>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm confirm-buy">Confirm Buy</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Galaxy S21 FE Modals -->
+<div class="modal fade" id="detailsS21FE" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title fw-bold">Galaxy S21 FE Details</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body text-start">
+      <p><strong>Storage:</strong> 128 GB</p>
+      <p><strong>Color:</strong> Black</p>
+      <p><strong>Display:</strong> 6.4-inch AMOLED</p>
+      <p><strong>Camera:</strong> 12 MP + 12 MP Dual</p>
+      <p><strong>Battery:</strong> 4500 mAh</p>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="buyS21FE" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Buy Galaxy S21FE</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-start">
+        <p>Purchase <strong>Galaxy S21FE</strong> for <strong>₹39,999</strong></p>
+
+        <form class="buy-form"
+              data-product="Galaxy S21FE"
+              data-price="39999"
+              novalidate>
+
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" name="qty" value="1" min="1" required>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm confirm-buy">Confirm Buy</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Galaxy S22 Modals -->
+<div class="modal fade" id="detailsS22" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title fw-bold">Galaxy S22 Details</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body text-start">
+      <p><strong>Storage:</strong> 128 GB</p>
+      <p><strong>Color:</strong> White</p>
+      <p><strong>Display:</strong> 6.1-inch AMOLED</p>
+      <p><strong>Camera:</strong> 50 MP + 12 MP Dual</p>
+      <p><strong>Battery:</strong> 3700 mAh</p>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+<div class="modal fade" id="buyS22" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Buy Galaxy S22</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-start">
+        <p>Purchase <strong>Galaxy S22</strong> for <strong>₹49,999</strong></p>
+
+        <form class="buy-form"
+              data-product="Galaxy S22"
+              data-price="49999"
+              novalidate>
+
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" name="qty" value="1" min="1" required>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm confirm-buy">Confirm Buy</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Galaxy S23 Modals -->
+<div class="modal fade" id="detailsS23" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title fw-bold">Galaxy S23 Details</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body text-start">
+      <p><strong>Storage:</strong> 256 GB</p>
+      <p><strong>Color:</strong> Gray</p>
+      <p><strong>Display:</strong> 6.1-inch AMOLED</p>
+      <p><strong>Camera:</strong> 50 MP + 10 MP Dual</p>
+      <p><strong>Battery:</strong> 3900 mAh</p>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="buyS23" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Buy Galaxy S23</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-start">
+        <p>Purchase <strong>Galaxy S23</strong> for <strong>₹59,999</strong></p>
+
+        <form class="buy-form"
+              data-product="Galaxy S23"
+              data-price="59999"
+              novalidate>
+
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" name="qty" value="1" min="1" required>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm confirm-buy">Confirm Buy</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Galaxy Z Fold Modals -->
+<div class="modal fade" id="detailsZFold" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title fw-bold">Galaxy Z Fold Details</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body text-start">
+      <p><strong>Storage:</strong> 512 GB</p>
+      <p><strong>Color:</strong> Silver</p>
+      <p><strong>Display:</strong> 7.6-inch Foldable AMOLED</p>
+      <p><strong>Camera:</strong> 108 MP + 12 MP + 12 MP Triple</p>
+      <p><strong>Battery:</strong> 4400 mAh</p>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="buyZFold" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Buy Galaxy Z Fold</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-start">
+        <p>Purchase <strong>Galaxy Z Fold</strong> for <strong>₹1,29,999</strong></p>
+
+        <form class="buy-form"
+              data-product="Galaxy Z Fold"
+              data-price="129999"
+              novalidate>
+
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" name="qty" value="1" min="1" required>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm confirm-buy">Confirm Buy</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Top Rated Mobiles Section with Icons -->
+<section class="py-5 bg-light" id="rated">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-5">Top Rated Mobiles</h3>
+
+    <!-- Mobile Row 1 -->
+    <div class="row mobile-card align-items-center mb-4" style="background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+      <div class="col-md-6">
+        <table class="table table  mb-0">
+          <tr>
+            <th><i class="bi bi-phone-fill me-2"></i>Model</th>
+            <td>OnePlus 15</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-hdd-stack-fill me-2"></i>Storage</th>
+            <td>256 GB</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-palette-fill me-2"></i>Color</th>
+            <td>Black</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-currency-rupee me-2"></i>Price</th>
+            <td class="text-success fw-bold">₹69,999</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-star-fill text-warning me-2"></i>Rating</th>
+            <td>★★★★★</td>
+          </tr>
+        </table>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="assests/plus-15.webp" alt="OnePlus 11" class="img-fluid w-100 phones">
+      </div>
+    </div>
+
+   <div class="row mobile-card align-items-center mb-4 flex-md-row-reverse" style="background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+      <div class="col-md-6">
+        <table class="table  mb-0">
+          <tr>
+            <th><i class="bi bi-phone-fill me-2"></i>Model</th>
+            <td>Iphone 17 Pro </td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-hdd-stack-fill me-2"></i>Storage</th>
+            <td>512 GB</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-palette-fill me-2"></i>Color</th>
+            <td>Silver</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-currency-rupee me-2"></i>Price</th>
+            <td class="text-success fw-bold">₹1,29,999</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-star-fill text-warning me-2"></i>Rating</th>
+            <td>★★★★★</td>
+          </tr>
+        </table>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="assests/i-17pro.jpg" alt="OnePlus 11" class="img-fluid w-100 phones">
+      </div>
+    </div>
+
+    <!-- Mobile Row 3 -->
+    <div class="row mobile-card align-items-center mb-4" style="background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+      <div class="col-md-6">
+        <table class="table  mb-0">
+          <tr>
+            <th><i class="bi bi-phone-fill me-2"></i>Model</th>
+            <td>Samsung Galaxy s26 Ultra</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-hdd-stack-fill me-2"></i>Storage</th>
+            <td>256 GB</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-palette-fill me-2"></i>Color</th>
+            <td>Phantom Black</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-currency-rupee me-2"></i>Price</th>
+            <td class="text-success fw-bold">₹1,09,999</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-star-fill text-warning me-2"></i>Rating</th>
+            <td>★★★★★</td>
+          </tr>
+        </table>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="assests/s-27.webp" alt="OnePlus 11" class="img-fluid w-100">
+      </div>
+    </div>
+    <!-- Mobile Row 4 -->
+    <div class="row mobile-card align-items-center mb-4 flex-md-row-reverse" style="background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+      <div class="col-md-6">
+        <table class="table  mb-0">
+          <tr>
+            <th><i class="bi bi-phone-fill me-2"></i>Model</th>
+            <td>Samsung Z-fold </td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-hdd-stack-fill me-2"></i>Storage</th>
+            <td>128 GB</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-palette-fill me-2"></i>Color</th>
+            <td>Gradient</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-currency-rupee me-2"></i>Price</th>
+            <td class="text-success fw-bold">₹29,999</td>
+          </tr>
+          <tr>
+            <th><i class="bi bi-star-fill text-warning me-2"></i>Rating</th>
+            <td>★★★★★</td>
+          </tr>
+        </table>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="assests/z-fold.webp" alt="OnePlus 11" class="img-fluid w-100">
+      </div>
+    </div>
+    <!-- Mobile Row 5 -->
+    
+  </div>
+</section>
+
+<section class="py-5 bg-light" id="gaming">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-5">Gaming & Performance Mobiles</h3>
+
+    <div class="row g-5">
+
+      <!-- Mobile 1 -->
+      <div class="col-md-6 mb-4">
+        <div class="row align-items-center shadow-sm p-4 rounded bg-white">
+          <div class="col-md-6">
+            <img src="assests/iqqo.jpg" class="img-fluid rounded" alt="iQOO 11">
+          </div>
+          <div class="col-md-6">
+            <h5 class="fw-bold">iQOO 11</h5>
+            <table class="table table-sm">
+              <tr><th>Processor</th><td>Snapdragon 8 Gen 2</td></tr>
+              <tr><th>RAM</th><td>16 GB</td></tr>
+              <tr><th>Display</th><td>144 Hz AMOLED</td></tr>
+              <tr><th>Battery</th><td>5000 mAh</td></tr>
+            </table>
+            <p class="fw-bold text-success">₹59,999</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile 2 -->
+      <div class="col-md-6 mb-4">
+        <div class="row align-items-center shadow-sm p-4 rounded bg-white">
+          <div class="col-md-6 order-md-2">
+            <img src="assests/rog.png" class="img-fluid rounded" alt="ASUS ROG">
+          </div>
+          <div class="col-md-6 order-md-1">
+            <h5 class="fw-bold">ASUS ROG Phone</h5>
+            <table class="table table-sm">
+              <tr><th>Processor</th><td>Snapdragon 8+ Gen 1</td></tr>
+              <tr><th>RAM</th><td>16 GB</td></tr>
+              <tr><th>Display</th><td>165 Hz AMOLED</td></tr>
+              <tr><th>Battery</th><td>6000 mAh</td></tr>
+            </table>
+            <p class="fw-bold text-success">₹74,999</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile 3 -->
+      <div class="col-md-6 mb-4">
+        <div class="row align-items-center shadow-sm p-4 rounded bg-white">
+          <div class="col-md-6">
+            <img src="assests/oneplus.png" class="img-fluid rounded" alt="OnePlus 11">
+          </div>
+          <div class="col-md-6">
+            <h5 class="fw-bold">OnePlus 11</h5>
+            <table class="table table-sm">
+              <tr><th>Processor</th><td>Snapdragon 8 Gen 2</td></tr>
+              <tr><th>RAM</th><td>16 GB</td></tr>
+              <tr><th>Display</th><td>120 Hz AMOLED</td></tr>
+              <tr><th>Battery</th><td>5000 mAh</td></tr>
+            </table>
+            <p class="fw-bold text-success">₹69,999</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile 4 -->
+      <div class="col-md-6 mb-4">
+        <div class="row align-items-center shadow-sm p-4 rounded bg-white">
+          <div class="col-md-6 order-md-2">
+            <img src="assests/f5.png" class="img-fluid rounded" alt="Poco F5">
+          </div>
+          <div class="col-md-6 order-md-1">
+            <h5 class="fw-bold">Poco F5</h5>
+            <table class="table table-sm">
+              <tr><th>Processor</th><td>Snapdragon 7+ Gen 2</td></tr>
+              <tr><th>RAM</th><td>12 GB</td></tr>
+              <tr><th>Display</th><td>120 Hz AMOLED</td></tr>
+              <tr><th>Battery</th><td>5000 mAh</td></tr>
+            </table>
+            <p class="fw-bold text-success">₹29,999</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<footer class="bg-dark text-light pt-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand Info -->
+      <div class="col-md-3">
+        <h5 class="fw-bold text-warning mb-3">
+          <i class="bi bi-lightning-charge-fill me-1"></i> ElectroMart
+        </h5>
+        <p class="small">
+          Your trusted online electronics store for smartphones, laptops, accessories,
+          and exclusive deals at the best prices.
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Customer Care -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-headset me-1"></i> Customer Care
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="footer-link">Help Center</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">How to Buy</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Track Orders</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Returns & Refunds</a></li>
+          <li><a href="#" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-grid-fill me-1"></i> Popular Categories
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">iPhone Series</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Samsung Mobiles</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Budget Phones</a></li>
+          <li class="mb-2"><a href="laptops.html" class="footer-link">Gaming Laptops</a></li>
+          <li><a href="gadgets.html" class="footer-link">Headphones & Earbuds</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-telephone-inbound me-1"></i> Contact & Support
+        </h6>
+        <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i>Hyderabad, India</p>
+        <p class="small mb-2"><i class="bi bi-envelope-fill me-2 text-warning"></i>support@electromart.com</p>
+        <p class="small mb-3"><i class="bi bi-telephone-fill me-2 text-warning"></i>+91 98765 43210</p>
+
+        <a href="#" class="btn btn-warning btn-sm w-100 fw-semibold">
+          <i class="bi bi-chat-dots-fill me-1"></i> Live Chat Support
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-secondary my-4">
+
+    <!-- Bottom Footer -->
+    <div class="row align-items-center pb-3">
+      <div class="col-md-6 text-center text-md-start small">
+        © 2025 <span class="text-warning fw-semibold">ElectroMart</span>. All Rights Reserved.
+      </div>
+
+      <div class="col-md-6 text-center text-md-end">
+        <span class="me-3 fs-4 text-primary"><i class="bi bi-credit-card"></i></span>
+        <span class="me-3 fs-4 text-success"><i class="bi bi-credit-card-2-front"></i></span>
+        <span class="me-3 fs-4 text-info"><i class="bi bi-phone"></i></span>
+        <span class="me-3 fs-4 text-warning"><i class="bi bi-wallet2"></i></span>
+        <span class="fs-4 text-light"><i class="bi bi-currency-rupee"></i></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+ <script src="auth.js"></script>
+</div>
+  </body>
+  </html>

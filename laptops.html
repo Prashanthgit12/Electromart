@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ElectroMart | Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="shortcut icon" href="assests/fav.svg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="modal fade" id="flipkartAuthModal" tabindex="-1"
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+
+      <!-- HEADER -->
+      <div class="modal-header border-bottom-0 pb-0">
+        <ul class="nav nav-tabs w-100" id="flipkartAuthTab" role="tablist">
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link active fw-bold" id="login-tab"
+              data-bs-toggle="tab" data-bs-target="#login-pane"
+              type="button" role="tab">Login</button>
+          </li>
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link fw-bold" id="register-tab"
+              data-bs-toggle="tab" data-bs-target="#register-pane"
+              type="button" role="tab">Register</button>
+          </li>
+           <button class="btn btn-close" data-bs-dismiss="modal"></button>
+        </ul>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body p-4">
+        <div class="tab-content">
+
+          <!-- LOGIN -->
+          <div class="tab-pane fade show active" id="login-pane">
+            <form id="loginForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="loginMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3" id="loginPasswordDiv">
+                <input type="password" class="form-control"
+                  id="loginPassword" placeholder="Password">
+              </div>
+
+              <div class="mb-3 d-none" id="loginOtpDiv">
+                <input type="number" class="form-control"
+                  id="loginOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+          <!-- REGISTER -->
+          <div class="tab-pane fade" id="register-pane">
+            <form id="registerForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regName" placeholder="Full Name" required>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3 d-none" id="regOtpDiv">
+                <input type="number" class="form-control"
+                  id="regOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">Register</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendRegOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-top-0 justify-content-between">
+        <small class="text-muted">
+          By continuing, you agree to ElectroMart Terms & Privacy Policy.
+        </small>
+        <button class="btn btn-outline-danger d-none" id="modalLogoutBtn">
+          Logout
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div id="mainContent" style="display:none;">
+<div class="bg-warning text-dark text-center py-1 fw-bold">
+  Mega Electronics Sale! Up to 40% off. Shop Now.
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="index.html">
+      ElectroMart
+    </a>
+
+    <!-- Toggler Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Search Bar -->
+      <form class="d-flex mx-1 flex-grow-1" onsubmit="return searchProduct()">
+  <input 
+    class="form-control me-2" 
+    type="search" 
+    id="searchInput"
+    placeholder="Search for products, brands and more"
+    aria-label="Search">
+  <button class="btn btn-warning" type="submit">Search</button>
+</form>
+
+
+      <!-- Menu Items -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+ 
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Shop
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="shops.html">Shops</a></li>
+            <li><a class="dropdown-item" href="mobiles.html">Mobiles</a></li>
+            <li><a class="dropdown-item" href="laptops.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="gadgets.html">Gadgets</a></li>
+          </ul>
+        </li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+    Account
+  </a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="page.html">My Profile</a></li>
+    <li><a class="dropdown-item" href="page.html">Orders</a></li>
+    <li><a class="dropdown-item" href="page.html">Wishlist</a></li>
+    <li><a class="dropdown-item" href="page.html">Logout</a></li>
+  </ul>
+</li>
+
+
+        <li class="nav-item">
+          <a class="nav-link" href="details.html">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="bi bi-cart-fill fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              2
+            </span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="checkout.html">Checkout</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+  
+       <li class="nav-item">
+    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#flipkartAuthModal">
+    <i class="bi bi-person-fill me-1"></i>
+     </a>
+</li>
+  </a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+ <section class="mb-5">
+  <div id="laptopCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <div class="laptop-slide slide-1">
+          <div class="headd">
+            <h3 class="fw-bold">MacBook Pro M2</h3>
+            <p>Powerful. Portable. Professional.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="laptop-slide slide-2">
+          <div class="headd">
+            <h3 class="fw-bold">Dell XPS 13</h3>
+            <p>Premium ultrabook experience</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="laptop-slide slide-3">
+          <div class="headd">
+            <h3 class="fw-bold">HP Pavilion</h3>
+            <p>Everyday performance laptop</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="laptop-slide slide-4">
+          <div class="headd">
+            <h3 class="fw-bold">ASUS ROG Gaming</h3>
+            <p>Built for extreme gaming</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button"
+      data-bs-target="#laptopCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button"
+      data-bs-target="#laptopCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Featured Laptops</h3>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm cards">
+          <img src="assests/macm2.webp" class="card-img-top" alt="">
+          <div class="card-body">
+            <h6 class="fw-bold">MacBook Air M2</h6>
+            <ul class="small text-muted ps-3">
+              <li>Apple M2 Chip</li>
+              <li>8GB RAM | 256GB SSD</li>
+              <li>13.6" Retina Display</li>
+              <li>18 Hours Battery</li>
+            </ul>
+            <p class="fw-bold text-success">₹1,14,999</p>
+            <span class="badge bg-primary">Best Seller</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm cards">
+          <img src="assests/dell-inspiron.jpg" class="card-img-top" alt="">
+          <div class="card-body">
+            <h6 class="fw-bold">Dell Inspiron 15</h6>
+            <ul class="small text-muted ps-3">
+              <li>Intel i7 12th Gen</li>
+              <li>16GB RAM | 512GB SSD</li>
+              <li>15.6" FHD Display</li>
+              <li>Windows 11</li>
+            </ul>
+            <p class="fw-bold text-success">₹79,999</p>
+            <span class="badge bg-success">Value Pick</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm cards">
+          <img src="assests/hp-victus.jpg" class="card-img-top" alt="">
+          <div class="card-body">
+            <h6 class="fw-bold">HP Victus Gaming</h6>
+            <ul class="small text-muted ps-3">
+              <li>Ryzen 7 Processor</li>
+              <li>16GB RAM | RTX 3050</li>
+              <li>144Hz Display</li>
+              <li>Gaming Keyboard</li>
+            </ul>
+            <p class="fw-bold text-success">₹84,999</p>
+            <span class="badge bg-danger">Gaming</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Apple MacBook Series</h3>
+
+    <div class="row g-4">
+
+      <!-- Mac 1 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/m1.jpg" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MacBook Air M1</h6>
+            <p class="small text-muted">M1 | 8GB | 256GB</p>
+            <span class="badge bg-success mb-2">Best Value</span>
+            <div class="d-grid gap-2 mt-2">
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#mac1">Details</button>
+              <button class="btn btn-primary btn-sm order-now"
+        data-product="MacBook Air M1"
+        data-price="89999"
+        data-bs-toggle="modal"
+        data-bs-target="#orderModal">
+  Order Now
+</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mac 2 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/m223.jpg" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MacBook Air M2</h6>
+            <p class="small text-muted">M2 | Retina</p>
+            <span class="badge bg-primary mb-2">Popular</span>
+            <div class="d-grid gap-2 mt-2">
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#mac2">Details</button>
+              <button class="btn btn-primary btn-sm order-now"
+        data-product="MacBook Air M2"
+        data-price="109999"
+        data-bs-toggle="modal"
+        data-bs-target="#orderModal">
+  Order Now
+</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mac 3 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/m15.jfif" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MacBook Air 15"</h6>
+            <p class="small text-muted">M2 | Large Display</p>
+            <span class="badge bg-warning text-dark mb-2">New</span>
+            <div class="d-grid gap-2 mt-2">
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#mac3">Details</button>
+             <button class="btn btn-primary btn-sm order-now"
+        data-product="MacBook Air 15"
+        data-price="129999"
+        data-bs-toggle="modal"
+        data-bs-target="#orderModal">
+  Order Now
+</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mac 4 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/m13.jfif" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MacBook Pro 13"</h6>
+            <p class="small text-muted">M2 | Pro</p>
+            <span class="badge bg-danger mb-2">Pro</span>
+            <div class="d-grid gap-2 mt-2">
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#mac4">Details</button>
+              <button class="btn btn-primary btn-sm order-now"
+        data-product="MacBook Pro 13"
+        data-price="119990"
+        data-bs-toggle="modal"
+        data-bs-target="#orderModal">
+  Order Now
+</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mac 5 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/m14ss.jpg" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MacBook Pro 14"</h6>
+            <p class="small text-muted">M3 Pro</p>
+            <span class="badge bg-dark mb-2">Power</span>
+            <div class="d-grid gap-2 mt-2">
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#mac5">Details</button>
+             <button class="btn btn-primary btn-sm order-now"
+        data-product="MacBook Pro 14"
+        data-price="199999"
+        data-bs-toggle="modal"
+        data-bs-target="#orderModal">
+  Order Now
+</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mac 6 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/m16.jfif" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MacBook Pro 16"</h6>
+            <p class="small text-muted">M3 Max</p>
+            <span class="badge bg-secondary mb-2">Premium</span>
+            <div class="d-grid gap-2 mt-2">
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#mac6">Details</button>
+              <button class="btn btn-primary btn-sm order-now"
+        data-product="MacBook Pro 16"
+        data-price="249999"
+        data-bs-toggle="modal"
+        data-bs-target="#orderModal">
+  Order Now
+</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mac 7 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/prom3.jfif" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MacBook Pro M3</h6>
+            <p class="small text-muted">Performance Beast</p>
+            <span class="badge bg-info mb-2">Latest</span>
+            <div class="d-grid gap-2 mt-2">
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#mac7">Details</button>
+             <button class="btn btn-primary btn-sm order-now"
+        data-product="MacBook Pro M3"
+        data-price="49999"
+        data-bs-toggle="modal"
+        data-bs-target="#orderModal">
+  Order Now
+</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mac 8 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/book.webp" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MacBook Air M3</h6>
+            <p class="small text-muted">Ultra Light</p>
+            <span class="badge bg-success mb-2">Trending</span>
+            <div class="d-grid gap-2 mt-2">
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#mac8">Details</button>
+              <button class="btn btn-primary btn-sm order-now"
+        data-product="MacBook Air M3"
+        data-price="199999"
+        data-bs-toggle="modal"
+        data-bs-target="#orderModal">
+  Order Now
+</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="modal fade" id="mac1" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">MacBook Air M1</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row align-items-center">
+          <div class="col-md-5">
+            <img src="assests/m1.jpg" class="img-fluid rounded" alt="">
+          </div>
+          <div class="col-md-7">
+            <ul class="list-unstyled">
+              <li class="mb-2"><i class="bi bi-cpu me-2 text-primary"></i> Apple M1 Chip</li>
+              <li class="mb-2"><i class="bi bi-memory me-2 text-success"></i> 8GB Unified RAM</li>
+              <li class="mb-2"><i class="bi bi-device-ssd me-2 text-warning"></i> 256GB SSD</li>
+              <li class="mb-2"><i class="bi bi-display me-2 text-info"></i> Retina Display</li>
+              <li class="mb-2"><i class="bi bi-battery-full me-2 text-danger"></i> 18 hrs Battery</li>
+            </ul>
+            <h5 class="fw-bold text-success">₹89,999</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary"><i class="bi bi-bag-check me-1"></i> Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="mac2" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">MacBook Air M2</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row align-items-center">
+          <div class="col-md-5">
+            <img src="assests/m222.jpg" class="img-fluid rounded">
+          </div>
+          <div class="col-md-7">
+            <ul class="list-unstyled">
+              <li><i class="bi bi-cpu text-primary me-2"></i>Apple M2 Chip</li>
+              <li><i class="bi bi-memory text-success me-2"></i>8GB RAM</li>
+              <li><i class="bi bi-device-ssd text-warning me-2"></i>512GB SSD</li>
+              <li><i class="bi bi-display text-info me-2"></i>Liquid Retina</li>
+              <li><i class="bi bi-battery-full text-danger me-2"></i>18 hrs Battery</li>
+            </ul>
+            <h5 class="fw-bold text-success">₹99999</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary"><i class="bi bi-bag-check me-1"></i> Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="mac3" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">MacBook Air 15</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row align-items-center">
+          <div class="col-md-5">
+            <img src="assests/m15.jfif" class="img-fluid rounded">
+          </div>
+          <div class="col-md-7">
+            <ul class="list-unstyled">
+              <li><i class="bi bi-cpu text-primary me-2"></i>Apple M2 Chip</li>
+              <li><i class="bi bi-memory text-success me-2"></i>8GB RAM</li>
+              <li><i class="bi bi-device-ssd text-warning me-2"></i>512GB SSD</li>
+              <li><i class="bi bi-display text-info me-2"></i>Liquid Retina</li>
+              <li><i class="bi bi-battery-full text-danger me-2"></i>18 hrs Battery</li>
+            </ul>
+            <h5 class="fw-bold text-success">₹1,24,999</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary"><i class="bi bi-bag-check me-1"></i> Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="mac4" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">MacBook Pro 13"</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body row">
+        <div class="col-md-5">
+          <img src="assests/m13.jfif" class="img-fluid rounded">
+        </div>
+        <div class="col-md-7">
+          <ul class="list-unstyled">
+            <li><i class="bi bi-cpu me-2"></i>M3 Pro Chip</li>
+            <li><i class="bi bi-display me-2"></i>XDR Display</li>
+            <li><i class="bi bi-memory me-2"></i>18GB RAM</li>
+            <li><i class="bi bi-device-ssd me-2"></i>1TB SSD</li>
+          </ul>
+          <h5 class="fw-bold text-success">₹1,29,999</h5>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="mac5" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">MacBook Pro 16"</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body row">
+        <div class="col-md-5">
+          <img src="assests/m14ss.jpg" class="img-fluid rounded">
+        </div>
+        <div class="col-md-7">
+          <ul class="list-unstyled">
+            <li><i class="bi bi-cpu me-2"></i>M3 Max</li>
+            <li><i class="bi bi-display me-2"></i>Mini-LED XDR</li>
+            <li><i class="bi bi-gpu-card me-2"></i>40-core GPU</li>
+            <li><i class="bi bi-battery-full me-2"></i>22 hrs Battery</li>
+          </ul>
+          <h5 class="fw-bold text-success">₹1,89,999</h5>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="mac6" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">MacBook Pro 16</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body row">
+        <div class="col-md-5">
+          <img src="assests/m16.jfif" class="img-fluid rounded">
+        </div>
+        <div class="col-md-7">
+          <ul class="list-unstyled">
+            <li><i class="bi bi-cpu me-2"></i>M3 Chip</li>
+            <li><i class="bi bi-feather me-2"></i>Ultra Lightweight</li>
+            <li><i class="bi bi-display me-2"></i>Liquid Retina</li>
+            <li><i class="bi bi-battery-full me-2"></i>18 hrs Battery</li>
+          </ul>
+          <h5 class="fw-bold text-success">₹2,49,999</h5>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="mac7" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">MacBook Pro M3</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body row">
+        <div class="col-md-5">
+          <img src="assests/prom3.jfif" class="img-fluid rounded">
+        </div>
+        <div class="col-md-7">
+          <ul class="list-unstyled">
+            <li><i class="bi bi-cpu me-2"></i>M3 Chip</li>
+            <li><i class="bi bi-feather me-2"></i>Ultra Lightweight</li>
+            <li><i class="bi bi-display me-2"></i>Liquid Retina</li>
+            <li><i class="bi bi-battery-full me-2"></i>18 hrs Battery</li>
+          </ul>
+          <h5 class="fw-bold text-success">₹2,49,999</h5>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="mac8" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">MacBook Air M3</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body row">
+        <div class="col-md-5">
+          <img src="assests/prom3.jfif" class="img-fluid rounded">
+        </div>
+        <div class="col-md-7">
+          <ul class="list-unstyled">
+            <li><i class="bi bi-cpu me-2"></i>M3 Chip</li>
+            <li><i class="bi bi-feather me-2"></i>Ultra Lightweight</li>
+            <li><i class="bi bi-display me-2"></i>Liquid Retina</li>
+            <li><i class="bi bi-battery-full me-2"></i>18 hrs Battery</li>
+          </ul>
+          <h5 class="fw-bold text-success">₹1,14,999</h5>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="orderModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Place Your Order</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-start">
+        <p class="mb-2">
+          Product: <strong id="modalProduct"></strong><br>
+          Price: <strong>₹<span id="modalPrice"></span></strong>
+        </p>
+
+        <form id="orderForm" novalidate>
+
+          <input type="hidden" id="productInput">
+          <input type="hidden" id="priceInput">
+
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" id="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" id="qty" value="1" min="1" required>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="confirmOrder">Confirm Order</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Windows Laptops</h3>
+
+    <div class="row g-4">
+
+      <!-- Laptop 1 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm mains">
+          <img src="assests/win1.jpg" class="card-img-top w-100" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Dell XPS 13</h6>
+            <p class="small text-muted mb-1">Intel i7 | 16GB | 512GB SSD</p>
+            <p class="fw-bold text-success">₹1,49,999</p>
+            <button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#orderWin1">
+              <i class="bi bi-bag-check me-1"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 2 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm mains">
+          <img src="assests/win2.png" class="card-img-top w-100">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">HP Spectre x360</h6>
+            <p class="small text-muted mb-1">Intel i7 | Touch | OLED</p>
+            <p class="fw-bold text-success">₹1,59,999</p>
+            <button class="btn btn-primary btn-sm w-100" data-bs-target="#orderWin2" data-bs-toggle="modal">
+              <i class="bi bi-bag-check me-1"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 3 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm mains">
+          <img src="assests/win3.avif" class="card-img-top">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Lenovo ThinkPad X1</h6>
+            <p class="small text-muted mb-1">i7 | Business Laptop</p>
+            <p class="fw-bold text-success">₹1,39,999</p>
+            <button class="btn btn-primary btn-sm w-100" data-bs-target="#orderWin3" data-bs-toggle="modal">
+              <i class="bi bi-bag-check me-1"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 4 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm mains">
+          <img src="assests/win4.webp" class="card-img-top">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">ASUS ROG Strix</h6>
+            <p class="small text-muted mb-1">i9 | RTX 4070</p>
+            <p class="fw-bold text-success">₹1,89,999</p>
+            <button class="btn btn-primary btn-sm w-100" data-bs-target="#orderWin4" data-bs-toggle="modal">
+              <i class="bi bi-bag-check me-1"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 5 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm mains">
+          <img src="assests/win5.jpg" class="card-img-top">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Acer Swift 5</h6>
+            <p class="small text-muted mb-1">i5 | Ultra Lightweight</p>
+            <p class="fw-bold text-success">₹99,999</p>
+            <button class="btn btn-primary btn-sm w-100" data-bs-target="#orderWin5" data-bs-toggle="modal">
+              <i class="bi bi-bag-check me-1"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 6 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm mains">
+          <img src="assests/win6.jfif" class="card-img-top">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">MSI Katana</h6>
+            <p class="small text-muted mb-1">i7 | RTX 4060</p>
+            <p class="fw-bold text-success">₹1,29,999</p>
+            <button class="btn btn-primary btn-sm w-100" data-bs-target="#orderWin6" data-bs-toggle="modal">
+              <i class="bi bi-bag-check me-1"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 7 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm mains">
+          <img src="assests/win7.avif" class="card-img-top">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Microsoft Surface</h6>
+            <p class="small text-muted mb-1">Touch | Premium Build</p>
+            <p class="fw-bold text-success">₹1,69,999</p>
+            <button class="btn btn-primary btn-sm w-100" data-bs-target="#orderWin7" data-bs-toggle="modal">
+              <i class="bi bi-bag-check me-1"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 8 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm mains">
+          <img src="assests/win8.jfif" class="card-img-top">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Dell G15</h6>
+            <p class="small text-muted mb-1">Ryzen 7 | RTX 3050</p>
+            <p class="fw-bold text-success">₹1,19,999</p>
+            <button class="btn btn-primary btn-sm w-100" data-bs-target="#orderWin8" data-bs-toggle="modal">
+              <i class="bi bi-bag-check me-1"></i> Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="modal fade" id="orderWin1" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Order Dell XPS 13</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form class="order-form">
+
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" placeholder="Name">
+            <label><i class="bi bi-person me-1"></i>Full Name</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <label><i class="bi bi-envelope me-1"></i>Email</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="tel" class="form-control" placeholder="Phone">
+            <label><i class="bi bi-telephone me-1"></i>Mobile Number</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <textarea class="form-control" placeholder="Address" style="height:90px"></textarea>
+            <label><i class="bi bi-geo-alt me-1"></i>Delivery Address</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <select class="form-select">
+              <option selected>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+            <label><i class="bi bi-box me-1"></i>Quantity</label>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success">
+          <i class="bi bi-check-circle me-1 confirm-order"></i> Confirm Order
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="orderWin2" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Order HP Spectre x360</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="order-form">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" placeholder="Name">
+            <label><i class="bi bi-person me-1"></i> Full Name</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <label><i class="bi bi-envelope me-1"></i> Email</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="tel" class="form-control" placeholder="Phone">
+            <label><i class="bi bi-telephone me-1"></i> Mobile</label>
+          </div>
+          <div class="form-floating mb-3">
+            <textarea class="form-control" placeholder="Address"></textarea>
+            <label><i class="bi bi-geo-alt me-1"></i> Address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <select class="form-select">
+              <option selected>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+            <label><i class="bi bi-box me-1"></i>Quantity</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success confirm-order"><i class="bi bi-check-circle me-1"></i>Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="orderWin3" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Order Lenovo ThinkPad X1</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="order-form">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" placeholder="Name">
+            <label><i class="bi bi-person"></i> Full Name</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <label><i class="bi bi-envelope"></i> Email</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="tel" class="form-control" placeholder="Phone">
+            <label><i class="bi bi-telephone"></i> Mobile</label>
+          </div>
+          <div class="form-floating mb-3">
+            <textarea class="form-control" placeholder="Address"></textarea>
+            <label><i class="bi bi-geo-alt me-1"></i> Address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <select class="form-select">
+              <option selected>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+            <label><i class="bi bi-box me-1"></i>Quantity</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success confirm-order">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="orderWin4" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Order ASUS ROG Strix</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="order-form">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" placeholder="Name">
+            <label><i class="bi bi-person"></i> Name</label>
+          </div>
+            <div class="form-floating mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <label><i class="bi bi-envelope"></i> Email</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="tel" class="form-control" placeholder="Phone">
+            <label><i class="bi bi-phone"></i> Mobile</label>
+          </div>
+         <div class="form-floating mb-3">
+            <textarea class="form-control" placeholder="Address"></textarea>
+            <label><i class="bi bi-geo-alt me-1"></i> Address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <select class="form-select">
+              <option selected>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+            <label><i class="bi bi-box me-1"></i>Quantity</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success confirm-order">Place Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="orderWin5" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Order Acer Swift 5</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="order-form">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control">
+            <label><i class="bi bi-person"></i> Name</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <label><i class="bi bi-envelope"></i> Email</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="tel" class="form-control" placeholder="Phone">
+            <label><i class="bi bi-phone"></i> Mobile</label>
+          </div>
+          <div class="form-floating mb-3">
+            <textarea class="form-control"></textarea>
+            <label><i class="bi bi-geo-alt"></i> Address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <select class="form-select">
+              <option selected>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+            <label><i class="bi bi-box me-1"></i>Quantity</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success confirm-order">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="orderWin6" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Order Acer Swift 5</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="order-form">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control">
+            <label><i class="bi bi-person"></i> Name</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <label><i class="bi bi-envelope"></i> Email</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="tel" class="form-control" placeholder="Phone">
+            <label><i class="bi bi-phone"></i> Mobile</label>
+          </div>
+          <div class="form-floating mb-3">
+            <textarea class="form-control"></textarea>
+            <label><i class="bi bi-geo-alt"></i> Address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <select class="form-select">
+              <option selected>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+            <label><i class="bi bi-box me-1"></i>Quantity</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success confirm-order">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="orderWin7" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Order Acer Swift 5</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="order-form">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control">
+            <label><i class="bi bi-person"></i> Name</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <label><i class="bi bi-envelope"></i> Email</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="tel" class="form-control" placeholder="Phone">
+            <label><i class="bi bi-phone"></i> Mobile</label>
+          </div>
+          <div class="form-floating mb-3">
+            <textarea class="form-control"></textarea>
+            <label><i class="bi bi-geo-alt"></i> Address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <select class="form-select">
+              <option selected>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+            <label><i class="bi bi-box me-1"></i>Quantity</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success confirm-order">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="orderWin8" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Order Acer Swift 5</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="order-form">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control">
+            <label><i class="bi bi-person"></i> Name</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <label><i class="bi bi-envelope"></i> Email</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="tel" class="form-control" placeholder="Phone">
+            <label><i class="bi bi-phone"></i> Mobile</label>
+          </div>
+          <div class="form-floating mb-3">
+            <textarea class="form-control"></textarea>
+            <label><i class="bi bi-geo-alt"></i> Address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <select class="form-select">
+              <option selected>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+            <label><i class="bi bi-box me-1"></i>Quantity</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success confirm-order">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Choose Laptop by Usage</h3>
+
+    <div class="row g-4 text-center">
+
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4">
+          <i class="bi bi-briefcase fs-1 text-primary"></i>
+          <h6 class="fw-bold mt-3">Business</h6>
+          <p class="small text-muted">Reliable laptops for office & professionals</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4">
+          <i class="bi bi-controller fs-1 text-danger"></i>
+          <h6 class="fw-bold mt-3">Gaming</h6>
+          <p class="small text-muted">High performance & powerful graphics</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4">
+          <i class="bi bi-book fs-1 text-success"></i>
+          <h6 class="fw-bold mt-3">Students</h6>
+          <p class="small text-muted">Affordable laptops for learning</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4">
+          <i class="bi bi-brush fs-1 text-warning"></i>
+          <h6 class="fw-bold mt-3">Creators</h6>
+          <p class="small text-muted">For designers & video editors</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Laptop Buying Guide</h3>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="p-4 border rounded h-100">
+          <h6 class="fw-bold">Processor</h6>
+          <p class="small text-muted">
+            Choose Intel i5 / i7 or AMD Ryzen 5 / 7 for smooth multitasking.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 border rounded h-100">
+          <h6 class="fw-bold">RAM & Storage</h6>
+          <p class="small text-muted">
+            Minimum 16GB RAM & SSD recommended for faster performance.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 border rounded h-100">
+          <h6 class="fw-bold">Display & Battery</h6>
+          <p class="small text-muted">
+            OLED / FHD displays with 8+ hours battery are ideal.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="py-5 bg-dark text-light">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Why Buy from ElectroMart</h3>
+
+    <div class="row text-center g-4">
+
+      <div class="col-md-3">
+        <i class="bi bi-cash-stack fs-1"></i>
+        <h6 class="mt-2">Best Prices</h6>
+      </div>
+
+      <div class="col-md-3">
+        <i class="bi bi-shield-check fs-1"></i>
+        <h6 class="mt-2">Secure Payments</h6>
+      </div>
+
+      <div class="col-md-3">
+        <i class="bi bi-truck fs-1"></i>
+        <h6 class="mt-2">Fast Delivery</h6>
+      </div>
+
+      <div class="col-md-3">
+        <i class="bi bi-headset fs-1"></i>
+        <h6 class="mt-2">24/7 Support</h6>
+      </div>
+
+    </div>
+  </div>
+</section>
+<footer class="bg-dark text-light pt-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand Info -->
+      <div class="col-md-3">
+        <h5 class="fw-bold text-warning mb-3">
+          <i class="bi bi-lightning-charge-fill me-1"></i> ElectroMart
+        </h5>
+        <p class="small">
+          Your trusted online electronics store for smartphones, laptops, accessories,
+          and exclusive deals at the best prices.
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Customer Care -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-headset me-1"></i> Customer Care
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="footer-link">Help Center</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">How to Buy</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Track Orders</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Returns & Refunds</a></li>
+          <li><a href="#" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-grid-fill me-1"></i> Popular Categories
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">iPhone Series</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Samsung Mobiles</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Budget Phones</a></li>
+          <li class="mb-2"><a href="laptops.html" class="footer-link">Gaming Laptops</a></li>
+          <li><a href="gadgets.html" class="footer-link">Headphones & Earbuds</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-telephone-inbound me-1"></i> Contact & Support
+        </h6>
+        <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i>Hyderabad, India</p>
+        <p class="small mb-2"><i class="bi bi-envelope-fill me-2 text-warning"></i>support@electromart.com</p>
+        <p class="small mb-3"><i class="bi bi-telephone-fill me-2 text-warning"></i>+91 98765 43210</p>
+
+        <a href="#" class="btn btn-warning btn-sm w-100 fw-semibold">
+          <i class="bi bi-chat-dots-fill me-1"></i> Live Chat Support
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-secondary my-4">
+
+    <!-- Bottom Footer -->
+    <div class="row align-items-center pb-3">
+      <div class="col-md-6 text-center text-md-start small">
+        © 2025 <span class="text-warning fw-semibold">ElectroMart</span>. All Rights Reserved.
+      </div>
+
+      <div class="col-md-6 text-center text-md-end">
+        <span class="me-3 fs-4 text-primary"><i class="bi bi-credit-card"></i></span>
+        <span class="me-3 fs-4 text-success"><i class="bi bi-credit-card-2-front"></i></span>
+        <span class="me-3 fs-4 text-info"><i class="bi bi-phone"></i></span>
+        <span class="me-3 fs-4 text-warning"><i class="bi bi-wallet2"></i></span>
+        <span class="fs-4 text-light"><i class="bi bi-currency-rupee"></i></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</div>
+  </body>
+  </html>

@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>ElectroMart | Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="assests/fav.svg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.datatables.net/v/dt/dt-2.3.6/datatables.min.css" rel="stylesheet" integrity="sha384-kl/GL6Bf/pDfgmgFKZ4XzwANesvO6EBSlfZFyztPhoFTDcL7H8rdOAYRXwGyOfCK" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="modal fade" id="flipkartAuthModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+    data-bs-keyboard="false">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 shadow-lg">
+
+        <!-- HEADER -->
+        <div class="modal-header border-bottom-0 pb-0">
+          <ul class="nav nav-tabs w-100" id="flipkartAuthTab" role="tablist">
+            <li class="nav-item flex-fill text-center">
+              <button class="nav-link active fw-bold" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-pane"
+                type="button" role="tab">Login</button>
+            </li>
+            <li class="nav-item flex-fill text-center">
+              <button class="nav-link fw-bold" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-pane"
+                type="button" role="tab">Register</button>
+            </li>
+            <button class="btn btn-close" data-bs-dismiss="modal"></button>
+          </ul>
+        </div>
+
+        <!-- BODY -->
+        <div class="modal-body p-4">
+          <div class="tab-content">
+
+            <!-- LOGIN -->
+            <div class="tab-pane fade show active" id="login-pane">
+              <form id="loginForm">
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="loginMobile" placeholder="Mobile Number" required>
+                </div>
+
+                <div class="mb-3" id="loginPasswordDiv">
+                  <input type="password" class="form-control" id="loginPassword" placeholder="Password">
+                </div>
+
+                <div class="mb-3 d-none" id="loginOtpDiv">
+                  <input type="number" class="form-control" id="loginOtp" placeholder="Enter OTP">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+                <button type="button" class="btn btn-outline-secondary w-100 mt-2 d-none" id="resendOtpBtn">Resend
+                  OTP</button>
+              </form>
+            </div>
+
+            <!-- REGISTER -->
+            <div class="tab-pane fade" id="register-pane">
+              <form id="registerForm">
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="regName" placeholder="Full Name" required>
+                </div>
+
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="regMobile" placeholder="Mobile Number" required>
+                </div>
+
+                <div class="mb-3 d-none" id="regOtpDiv">
+                  <input type="number" class="form-control" id="regOtp" placeholder="Enter OTP">
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">Register</button>
+                <button type="button" class="btn btn-outline-secondary w-100 mt-2 d-none" id="resendRegOtpBtn">Resend
+                  OTP</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="modal-footer border-top-0 justify-content-between">
+          <small class="text-muted">
+            By continuing, you agree to ElectroMart Terms & Privacy Policy.
+          </small>
+          <button class="btn btn-outline-danger d-none" id="modalLogoutBtn">
+            Logout
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div id="mainContent" style="display:none;">
+    <!-- Top Banner for Deals -->
+    <div class="bg-warning text-dark text-center py-1 fw-bold">
+      Mega Electronics Sale! Up to 40% off. Shop Now.
+    </div>
+
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+      <div class="container">
+
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold" href="index.html">
+          ElectroMart
+        </a>
+
+        <!-- Toggler Button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Collapsible Menu -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+          <!-- Search Bar -->
+          <form class="d-flex mx-1 flex-grow-1" onsubmit="return searchProduct()">
+            <input class="form-control me-2" type="search" id="searchInput"
+              placeholder="Search for products, brands and more" aria-label="Search">
+            <button class="btn btn-warning" type="submit">Search</button>
+          </form>
+
+
+          <!-- Menu Items -->
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                Shop
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="shops.html">Shops</a></li>
+                <li><a class="dropdown-item" href="mobiles.html">Mobiles</a></li>
+                <li><a class="dropdown-item" href="laptops.html">Laptops</a></li>
+                <li><a class="dropdown-item" href="gadgets.html">Gadgets</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                Account
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="page.html">My Profile</a></li>
+                <li><a class="dropdown-item" href="page.html">Orders</a></li>
+                <li><a class="dropdown-item" href="page.html">Wishlist</a></li>
+                <li><a class="dropdown-item" href="page.html">Logout</a></li>
+              </ul>
+            </li>
+
+
+            <li class="nav-item">
+              <a class="nav-link" href="details.html">Products</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link position-relative" href="cart.html">
+                <i class="bi bi-cart-fill fs-5"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  2
+                </span>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="checkout.html">Checkout</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#flipkartAuthModal">
+                <i class="bi bi-person-fill me-1"></i>
+              </a>
+            </li>
+            </a>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- NEW ARRIVALS 2026 -->
+    <section class="py-5">
+      <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="fw-bold mb-0">New Arrivals 2026</h4>
+          <a href="mobiles.html" class="fw-semibold text-decoration-none">See all</a>
+        </div>
+
+        <div class="row g-3">
+
+          <!-- CARD 1 -->
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <span class="badge bg-success position-absolute m-2">New</span>
+              <img src="assests/pro16.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">iPhone 16 Pro</h6>
+                <p class="text-success fw-bold small">₹1,19,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m1">View</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <span class="badge bg-warning position-absolute m-2">Trending</span>
+              <img src="assests/s26.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">Galaxy S26 Ultra</h6>
+                <p class="text-success fw-bold small">₹1,09,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m2">View</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <span class="badge bg-danger position-absolute m-2">Hot</span>
+              <img src="assests/pixel9.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">Google Pixel 9</h6>
+                <p class="text-success fw-bold small">₹89,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m3">View</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <span class="badge bg-info position-absolute m-2">2026</span>
+              <img src="assests/m4pro.avif" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">MacBook Air M4</h6>
+                <p class="text-success fw-bold small">₹1,29,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m4">View</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 5 -->
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <span class="badge bg-secondary position-absolute m-2">Launch</span>
+              <img src="assests/sony.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">Sony VR Pro</h6>
+                <p class="text-success fw-bold small">₹49,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m5">View</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 6 -->
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <span class="badge bg-primary position-absolute m-2">New</span>
+              <img src="assests/watchx.jpg" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">Apple Watch X</h6>
+                <p class="text-success fw-bold small">₹59,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m6">View</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECOND ROW -->
+          <!-- Repeat same pattern -->
+          <!-- CARD 7–12 -->
+          <!-- You can change images & details -->
+
+          <!-- CARD 7 -->
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <img src="assests/ipad.jfif" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">iPad Pro 2026</h6>
+                <p class="text-success fw-bold small">₹99,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m7">View</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <img src="assests/xpps.jpg" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">Dell XPS 2026</h6>
+                <p class="text-success fw-bold small">₹1,49,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m8">View</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <img src="assests/sonyw.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">Sony WH-1000XM6</h6>
+                <p class="text-success fw-bold small">₹39,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m9">View</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <img src="assests/canon.jpg" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">Canon EOS R8</h6>
+                <p class="text-success fw-bold small">₹1,19,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m10">View</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <img src="assests/led.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">LG OLED 8K</h6>
+                <p class="text-success fw-bold small">₹2,49,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m11">View</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <div class="card text-center shadow-sm h-100">
+              <img src="assests/speaker.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold">JBL PartyBox</h6>
+                <p class="text-success fw-bold small">₹29,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#m12">View</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <div class="modal fade" id="m1" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">iPhone 16 Pro</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <img src="assests/pro16.webp" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>📱 A18 Pro Chip</li>
+              <li>📸 48MP Camera</li>
+              <li>🔋 4200mAh Battery</li>
+              <li>💾 256GB Storage</li>
+            </ul>
+
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i>
+              <i class="bi bi-cart"></i>
+              <i class="bi bi-share"></i>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m2" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">Galaxy S26 Ultra</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/s26.webp" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>📱 Snapdragon Gen 5</li>
+              <li>📸 200MP Camera</li>
+              <li>🔋 5000mAh Battery</li>
+              <li>💾 512GB Storage</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m3" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">Galaxy S26 Ultra</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/pixel9.webp" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>📱 Snapdragon Gen 5</li>
+              <li>📸 200MP Camera</li>
+              <li>🔋 5000mAh Battery</li>
+              <li>💾 512GB Storage</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m4" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">MacBook Air M4</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/m4pro.avif" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>💻 Apple M4 Chip</li>
+              <li>🖥 15" Retina Display</li>
+              <li>🔋 20hrs Battery</li>
+              <li>💾 1TB SSD</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m5" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">MacBook Air M4</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/sony.webp" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>💻 Apple M4 Chip</li>
+              <li>🖥 15" Retina Display</li>
+              <li>🔋 20hrs Battery</li>
+              <li>💾 1TB SSD</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m6" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">Apple Watch X</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/watchx.jpg" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>⌚ Blood Pressure Monitor</li>
+              <li>❤️ Heart Rate + ECG</li>
+              <li>🔋 48hr Battery</li>
+              <li>💧 Water Resistant</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m7" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">iPad Pro 2026</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/ipad.jfif" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>✏ Apple Pencil Pro</li>
+              <li>🖥 OLED Display</li>
+              <li>⚡ M4 Chip</li>
+              <li>💾 512GB Storage</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m8" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">iPad Pro 2026</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/xpps.jpg" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>Dell Xps</li>
+              <li>8GB RAM</li>
+              <li>⚡ M4 Chip</li>
+              <li>💾 512GB Storage</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m9" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">Sony WH-1000XM6</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/sonyw.webp" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>🎧 Noise Cancellation</li>
+              <li>🔊 Hi-Res Audio</li>
+              <li>🔋 40hrs Battery</li>
+              <li>📡 Bluetooth 6.0</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m10" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">LG OLED 8K</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/canon.jpg" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>Canon EOS R8</li>
+              <li>Quality Camera</li>
+              <li>Hd Lense</li>
+              <li>Smart Camera</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m11" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">LG OLED 8K</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/led.webp" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>📺 8K OLED Display</li>
+              <li>🎮 240Hz Gaming</li>
+              <li>🔊 Dolby Atmos</li>
+              <li>📡 Smart TV</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="m12" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title">JBL PartyBox</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <img src="assests/speaker.webp" class="img-fluid mb-3" style="height:180px">
+            <ul class="list-unstyled small">
+              <li>🔊 160W Sound</li>
+              <li>🎵 Deep Bass</li>
+              <li>🔋 24hrs Battery</li>
+              <li>💡 RGB Lights</li>
+            </ul>
+            <div class="d-flex justify-content-around fs-4">
+              <i class="bi bi-heart"></i><i class="bi bi-cart"></i><i class="bi bi-share"></i>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="py-5 bg-light">
+      <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="fw-bold mb-0">Top Deals on Electronics</h4>
+          <a href="shops.html" class="text-decoration-none fw-semibold">View all</a>
+        </div>
+
+        <div class="row g-3">
+
+          <!-- CARD 1 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/nord5.png" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">OnePlus Nord 5</h6>
+                <p class="text-muted small mb-1">5G | AMOLED</p>
+                <p class="text-success fw-bold small">₹34,999</p>
+                <button class="btn btn-sm btn-outline-dark w-100" data-bs-toggle="modal" data-bs-target="#modalPhone">
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/pavilion.jpg" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">HP Pavilion</h6>
+                <p class="text-muted small mb-1">Intel i7 | SSD</p>
+                <p class="text-success fw-bold small">₹74,999</p>
+                <button class="btn btn-sm btn-outline-dark w-100" data-bs-toggle="modal" data-bs-target="#modalLaptop">
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/mini.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">Mi Smart TV</h6>
+                <p class="text-muted small mb-1">4K UHD | Android</p>
+                <p class="text-success fw-bold small">₹41,999</p>
+                <button class="btn btn-sm btn-outline-dark w-100" data-bs-toggle="modal" data-bs-target="#modalTV">
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/prox.jpg" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">Noise Pro X</h6>
+                <p class="text-muted small mb-1">AMOLED | GPS</p>
+                <p class="text-success fw-bold small">₹9,999</p>
+                <button class="btn btn-sm btn-outline-dark w-100" data-bs-toggle="modal" data-bs-target="#modalWatch">
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 5 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/rockerz.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">Boat Rockerz</h6>
+                <p class="text-muted small mb-1">Noise Cancel</p>
+                <p class="text-success fw-bold small">₹3,499</p>
+                <button class="btn btn-sm btn-outline-dark w-100" data-bs-toggle="modal"
+                  data-bs-target="#modalHeadphone">
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 6 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/flip.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">JBL Flip</h6>
+                <p class="text-muted small mb-1">Waterproof</p>
+                <p class="text-success fw-bold small">₹6,999</p>
+                <button class="btn btn-sm btn-outline-dark w-100" data-bs-toggle="modal" data-bs-target="#modalSpeaker">
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <div class="modal fade" id="modalPhone" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4">
+
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title">
+              <i class="bi bi-phone me-2"></i>OnePlus Nord 5
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row">
+
+              <!-- LEFT -->
+              <div class="col-md-6 text-center border-end">
+                <img src="assests/nord5.png" class="img-fluid mb-3" style="max-height:220px">
+                <h6 class="fw-bold">₹34,999</h6>
+                <ul class="list-unstyled small text-start mt-3">
+                  <li><i class="bi bi-check-circle text-success me-2"></i>5G Enabled</li>
+                  <li><i class="bi bi-display text-primary me-2"></i>AMOLED Display</li>
+                  <li><i class="bi bi-battery-full text-warning me-2"></i>5000mAh Battery</li>
+                  <li><i class="bi bi-shield-check text-info me-2"></i>1 Year Warranty</li>
+                </ul>
+              </div>
+
+              <!-- RIGHT -->
+              <div class="col-md-6">
+                <h6 class="fw-bold mb-3">Book Your Product</h6>
+
+                <form class="needs-validation product-form"
+      data-product="OnePlus Nord 5"
+      novalidate>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-person-fill me-1"></i>Name
+                    </label>
+                    <input type="text" class="form-control" name="name">
+                  </div>
+                  <div class="invalid-feedback">Name is required</div>
+
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-envelope-fill me-1"></i>Email
+                    </label>
+                    <input type="email" class="form-control" name="email">
+                  </div>
+                  <div class="invalid-feedback">Enter valid email</div>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-telephone-fill me-1"></i>Mobile
+                    </label>
+                    <input type="tel" class="form-control" name="mobile" pattern="[6-9][0-9]{9}" required>
+                  </div>
+                  <div class="invalid-feedback">Enter valid 10-digit mobile</div>
+                  <div class="mb-3">
+                    <label class="form-label">
+                      <i class="bi bi-geo-alt-fill me-1"></i>Address
+                    </label>
+                    <textarea class="form-control" name="address" rows="2"></textarea>
+                  </div>
+                  <div class="invalid-feedback">Address required</div>
+                  <button class="btn btn-success w-100">
+                    <i class="bi bi-bag-check me-2"></i>Confirm Order
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalLaptop" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4">
+
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title"><i class="bi bi-laptop me-2"></i>HP Pavilion</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row">
+
+              <div class="col-md-6 text-center border-end">
+                <img src="assests/pavilion.jpg" class="img-fluid mb-3" style="max-height:220px">
+                <h6 class="fw-bold">₹74,999</h6>
+                <ul class="list-unstyled small text-start mt-3">
+                  <li><i class="bi bi-cpu text-primary me-2"></i>Intel Core i7</li>
+                  <li><i class="bi bi-device-ssd text-success me-2"></i>512GB SSD</li>
+                  <li><i class="bi bi-memory text-warning me-2"></i>16GB RAM</li>
+                  <li><i class="bi bi-shield-check text-info me-2"></i>1 Year Warranty</li>
+                </ul>
+              </div>
+
+              <div class="col-md-6">
+                <h6 class="fw-bold mb-3">Book Your Product</h6>
+
+                <form class="needs-validation product-form"
+      data-product="HP Pavilion"
+      novalidate>
+                 <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-person-fill me-1"></i>Name
+                    </label>
+                    <input type="text" class="form-control" name="name">
+                  </div>
+                  <div class="invalid-feedback">Name is required</div>
+
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-envelope-fill me-1"></i>Email
+                    </label>
+                    <input type="email" class="form-control" name="email">
+                  </div>
+                  <div class="invalid-feedback">Enter valid email</div>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-telephone-fill me-1"></i>Mobile
+                    </label>
+                    <input type="tel" class="form-control" name="mobile" pattern="[6-9][0-9]{9}" required>
+                  </div>
+                  <div class="invalid-feedback">Enter valid 10-digit mobile</div>
+                  <div class="mb-3">
+                    <label class="form-label">
+                      <i class="bi bi-geo-alt-fill me-1"></i>Address
+                    </label>
+                    <textarea class="form-control" name="address" rows="2"></textarea>
+                  </div>
+                  <div class="invalid-feedback">Address required</div>
+                  <button class="btn btn-success w-100">
+                    <i class="bi bi-bag-check me-2"></i>Confirm Order
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalTV" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4">
+
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title"><i class="bi bi-tv me-2"></i>Mi Smart TV</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row">
+
+              <div class="col-md-6 text-center border-end">
+                <img src="assests/mini.webp" class="img-fluid mb-3" style="max-height:220px">
+                <h6 class="fw-bold">₹41,999</h6>
+                <ul class="list-unstyled small text-start mt-3">
+                  <li><i class="bi bi-badge-4k text-success me-2"></i>4K UHD</li>
+                  <li><i class="bi bi-google text-danger me-2"></i>Android TV</li>
+                  <li><i class="bi bi-speaker text-primary me-2"></i>Dolby Audio</li>
+                  <li><i class="bi bi-wifi text-info me-2"></i>Smart Connectivity</li>
+                </ul>
+              </div>
+
+              <div class="col-md-6">
+                <h6 class="fw-bold mb-3">Book Your Product</h6>
+
+                <form class="needs-validation product-form"
+      data-product="Mi Smart TV"
+      novalidate>
+                 <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-person-fill me-1"></i>Name
+                    </label>
+                    <input type="text" class="form-control" name="name">
+                  </div>
+                  <div class="invalid-feedback">Name is required</div>
+
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-envelope-fill me-1"></i>Email
+                    </label>
+                    <input type="email" class="form-control" name="email">
+                  </div>
+                  <div class="invalid-feedback">Enter valid email</div>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-telephone-fill me-1"></i>Mobile
+                    </label>
+                    <input type="tel" class="form-control" name="mobile" pattern="[6-9][0-9]{9}" required>
+                  </div>
+                  <div class="invalid-feedback">Enter valid 10-digit mobile</div>
+                  <div class="mb-3">
+                    <label class="form-label">
+                      <i class="bi bi-geo-alt-fill me-1"></i>Address
+                    </label>
+                    <textarea class="form-control" name="address" rows="2"></textarea>
+                  </div>
+                  <div class="invalid-feedback">Address required</div>
+                  <button class="btn btn-success w-100">
+                    <i class="bi bi-bag-check me-2"></i>Confirm Order
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalWatch" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4">
+
+          <div class="modal-header bg-info text-white">
+            <h5 class="modal-title"><i class="bi bi-smartwatch me-2"></i>Noise Pro X</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row">
+
+              <div class="col-md-6 text-center border-end">
+                <img src="assests/prox.jpg" class="img-fluid mb-3" style="max-height:220px">
+                <h6 class="fw-bold">₹9,999</h6>
+                <ul class="list-unstyled small text-start mt-3">
+                  <li><i class="bi bi-display text-success me-2"></i>AMOLED</li>
+                  <li><i class="bi bi-geo-alt text-danger me-2"></i>Built-in GPS</li>
+                  <li><i class="bi bi-heart-pulse text-danger me-2"></i>Heart Monitor</li>
+                  <li><i class="bi bi-droplet text-primary me-2"></i>Water Resistant</li>
+                </ul>
+              </div>
+
+              <div class="col-md-6">
+                <h6 class="fw-bold mb-3">Book Your Product</h6>
+
+                <form class="needs-validation product-form"
+      data-product="Noise Pro X"
+      novalidate>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-person-fill me-1"></i>Name
+                    </label>
+                    <input type="text" class="form-control" name="name">
+                  </div>
+                  <div class="invalid-feedback">Name is required</div>
+
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-envelope-fill me-1"></i>Email
+                    </label>
+                    <input type="email" class="form-control" name="email">
+                  </div>
+                  <div class="invalid-feedback">Enter valid email</div>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-telephone-fill me-1"></i>Mobile
+                    </label>
+                    <input type="tel" class="form-control" name="mobile" pattern="[6-9][0-9]{9}" required>
+                  </div>
+                  <div class="invalid-feedback">Enter valid 10-digit mobile</div>
+                  <div class="mb-3">
+                    <label class="form-label">
+                      <i class="bi bi-geo-alt-fill me-1"></i>Address
+                    </label>
+                    <textarea class="form-control" name="address" rows="2"></textarea>
+                  </div>
+                  <div class="invalid-feedback">Address required</div>
+                  <button class="btn btn-success w-100">
+                    <i class="bi bi-bag-check me-2"></i>Confirm Order
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalHeadphone" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4">
+
+          <div class="modal-header bg-secondary text-white">
+            <h5 class="modal-title"><i class="bi bi-headphones me-2"></i>Boat Rockerz</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row">
+
+              <div class="col-md-6 text-center border-end">
+                <img src="assests/narzo.jpg" class="img-fluid mb-3" style="max-height:220px">
+                <h6 class="fw-bold">₹3,499</h6>
+                <ul class="list-unstyled small text-start mt-3">
+                  <li><i class="bi bi-volume-up text-success me-2"></i>Noise Cancellation</li>
+                  <li><i class="bi bi-bluetooth text-primary me-2"></i>Bluetooth 5.2</li>
+                  <li><i class="bi bi-battery-full text-warning me-2"></i>40H Battery</li>
+                </ul>
+              </div>
+
+              <div class="col-md-6">
+                <h6 class="fw-bold mb-3">Book Your Product</h6>
+
+                <form class="needs-validation product-form"
+      data-product="Boat Rockerz"
+      novalidate>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-person-fill me-1"></i>Name
+                    </label>
+                    <input type="text" class="form-control" name="name">
+                  </div>
+                  <div class="invalid-feedback">Name is required</div>
+
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-envelope-fill me-1"></i>Email
+                    </label>
+                    <input type="email" class="form-control" name="email">
+                  </div>
+                  <div class="invalid-feedback">Enter valid email</div>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-telephone-fill me-1"></i>Mobile
+                    </label>
+                    <input type="tel" class="form-control" name="mobile" pattern="[6-9][0-9]{9}" required>
+                  </div>
+                  <div class="invalid-feedback">Enter valid 10-digit mobile</div>
+                  <div class="mb-3">
+                    <label class="form-label">
+                      <i class="bi bi-geo-alt-fill me-1"></i>Address
+                    </label>
+                    <textarea class="form-control" name="address" rows="2"></textarea>
+                  </div>
+                  <div class="invalid-feedback">Address required</div>
+                  <button class="btn btn-success w-100">
+                    <i class="bi bi-bag-check me-2"></i>Confirm Order
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalSpeaker" tabindex="-1" data-bs-backdrop="static">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4">
+
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title"><i class="bi bi-speaker me-2"></i>JBL Flip</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row">
+
+              <div class="col-md-6 text-center border-end">
+                <img src="assests/flip.webp" class="img-fluid mb-3" style="max-height:220px">
+                <h6 class="fw-bold">₹6,999</h6>
+                <ul class="list-unstyled small text-start mt-3">
+                  <li><i class="bi bi-droplet text-primary me-2"></i>Waterproof</li>
+                  <li><i class="bi bi-bluetooth text-info me-2"></i>Bluetooth</li>
+                  <li><i class="bi bi-soundwave text-success me-2"></i>Deep Bass</li>
+                </ul>
+              </div>
+
+              <div class="col-md-6">
+                <h6 class="fw-bold mb-3">Book Your Product</h6>
+
+                <form class="needs-validation product-form"
+      data-product="JBL Flip"
+      novalidate>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-person-fill me-1"></i>Name
+                    </label>
+                    <input type="text" class="form-control" name="name">
+                  </div>
+                  <div class="invalid-feedback">Name is required</div>
+
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-envelope-fill me-1"></i>Email
+                    </label>
+                    <input type="email" class="form-control" name="email">
+                  </div>
+                  <div class="invalid-feedback">Enter valid email</div>
+                  <div class="mb-2">
+                    <label class="form-label">
+                      <i class="bi bi-telephone-fill me-1"></i>Mobile
+                    </label>
+                    <input type="tel" class="form-control" name="mobile" pattern="[6-9][0-9]{9}" required>
+                  </div>
+                  <div class="invalid-feedback">Enter valid 10-digit mobile</div>
+                  <div class="mb-3">
+                    <label class="form-label">
+                      <i class="bi bi-geo-alt-fill me-1"></i>Address
+                    </label>
+                    <textarea class="form-control" name="address" rows="2"></textarea>
+                  </div>
+                  <div class="invalid-feedback">Address required</div>
+                  <button class="btn btn-success w-100">
+                    <i class="bi bi-bag-check me-2"></i>Confirm Order
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <section class="py-5">
+      <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="fw-bold mb-0">Recommended for You</h4>
+          <a href="shops.html" class="text-decoration-none fw-semibold">See more</a>
+        </div>
+
+        <div class="row g-3">
+
+          <!-- PRODUCT 1 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/tab9.avif" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">Samsung Tab S9</h6>
+                <p class="text-muted small mb-1">S-Pen | AMOLED</p>
+                <p class="text-success fw-bold small">₹54,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#tabModal">
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT 2 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/r10.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">Canon EOS R10</h6>
+                <p class="text-muted small mb-1">Mirrorless</p>
+                <p class="text-success fw-bold small">₹84,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#cameraModal">
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT 3 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/ultra.jpg" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">LG UltraWide</h6>
+                <p class="text-muted small mb-1">144Hz | QHD</p>
+                <p class="text-success fw-bold small">₹32,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#monitorModal">
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT 4 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/tp.png" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">TP-Link AX6000</h6>
+                <p class="text-muted small mb-1">Wi-Fi 6</p>
+                <p class="text-success fw-bold small">₹18,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#routerModal">
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT 5 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/mis.png" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">MI Power Bank</h6>
+                <p class="text-muted small mb-1">20000mAh</p>
+                <p class="text-success fw-bold small">₹2,499</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#powerModal">
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT 6 -->
+          <div class="col-6 col-md-2">
+            <div class="card h-100 text-center shadow-sm">
+              <img src="assests/kery.webp" class="card-img-top p-3">
+              <div class="card-body p-2">
+                <h6 class="small fw-bold mb-1">Mechanical Keyboard</h6>
+                <p class="text-muted small mb-1">RGB | Wireless</p>
+                <p class="text-success fw-bold small">₹5,999</p>
+                <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal"
+                  data-bs-target="#keyboardModal">
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <div class="modal fade" id="tabModal" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Samsung Tab S9</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p><i class="bi bi-display"></i> 11-inch AMOLED Display</p>
+            <p><i class="bi bi-pencil"></i> S-Pen Included</p>
+            <p><i class="bi bi-battery-full"></i> 8400mAh Battery</p>
+            <p><i class="bi bi-cpu"></i> Snapdragon Processor</p>
+            <h6 class="text-success fw-bold">₹54,999</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="cameraModal" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Canon EOS R10</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p><i class="bi bi-camera"></i> 24.2MP Mirrorless Camera</p>
+            <p><i class="bi bi-record-circle"></i> 4K Video Recording</p>
+            <p><i class="bi bi-lightning"></i> Fast Autofocus</p>
+            <p><i class="bi bi-wifi"></i> Wi-Fi & Bluetooth</p>
+            <h6 class="text-success fw-bold">₹84,999</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="monitorModal" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">LG UltraWide Monitor</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p><i class="bi bi-aspect-ratio"></i> QHD UltraWide Display</p>
+            <p><i class="bi bi-speedometer2"></i> 144Hz Refresh Rate</p>
+            <p><i class="bi bi-eye"></i> Eye-Care Technology</p>
+            <p><i class="bi bi-plug"></i> HDMI & DisplayPort</p>
+            <h6 class="text-success fw-bold">₹32,999</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="routerModal" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">TP-Link AX6000</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p><i class="bi bi-wifi"></i> Wi-Fi 6 Technology</p>
+            <p><i class="bi bi-router"></i> Ultra-Fast Speed</p>
+            <p><i class="bi bi-shield-lock"></i> Advanced Security</p>
+            <p><i class="bi bi-house"></i> Large Area Coverage</p>
+            <h6 class="text-success fw-bold">₹18,999</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="powerModal" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">MI Power Bank</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p><i class="bi bi-battery-charging"></i> 20000mAh Capacity</p>
+            <p><i class="bi bi-lightning-charge"></i> Fast Charging</p>
+            <p><i class="bi bi-usb"></i> Dual USB Output</p>
+            <p><i class="bi bi-shield-check"></i> Safe Charging</p>
+            <h6 class="text-success fw-bold">₹2,499</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="keyboardModal" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Mechanical Keyboard</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p><i class="bi bi-keyboard"></i> Mechanical Switches</p>
+            <p><i class="bi bi-lightbulb"></i> RGB Backlight</p>
+            <p><i class="bi bi-bluetooth"></i> Wireless Connectivity</p>
+            <p><i class="bi bi-laptop"></i> Multi-Device Support</p>
+            <h6 class="text-success fw-bold">₹5,999</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center fw-bold mb-5">Why Choose Us</h2>
+
+        <div class="row text-center g-4">
+
+          <div class="col-md-3">
+            <div class="card p-4 h-100 shadow-sm">
+              <i class="bi bi-tags-fill text-primary display-4 mb-3"></i>
+              <h5 class="fw-bold">Best Prices</h5>
+              <p class="text-muted">Affordable deals on top brands</p>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="card p-4 h-100 shadow-sm">
+              <i class="bi bi-truck text-success display-4 mb-3"></i>
+              <h5 class="fw-bold">Fast Delivery</h5>
+              <p class="text-muted">Quick delivery across India</p>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="card p-4 h-100 shadow-sm">
+              <i class="bi bi-shield-lock-fill text-warning display-4 mb-3"></i>
+              <h5 class="fw-bold">Secure Payment</h5>
+              <p class="text-muted">100% safe transactions</p>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="card p-4 h-100 shadow-sm">
+              <i class="bi bi-headset text-danger display-4 mb-3"></i>
+              <h5 class="fw-bold">24/7 Support</h5>
+              <p class="text-muted">Always here to help you</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h3 class="fw-bold text-center mb-4">Why Shop With ElectroMart?</h3>
+
+        <div class="row text-center g-4">
+
+          <!-- Happy Customers -->
+          <div class="col-6 col-md-3">
+            <div class="card shadow-sm h-100 border-0">
+              <div class="card-body">
+                <i class="bi bi-people-fill text-primary fs-1 mb-2"></i>
+                <h2 class="fw-bold text-primary counter" data-target="400" data-duration="2000">0</h2>
+                <p class="mb-0">Happy Customers</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Sold -->
+          <div class="col-6 col-md-3">
+            <div class="card shadow-sm h-100 border-0">
+              <div class="card-body">
+                <i class="bi bi-cart-check-fill text-success fs-1 mb-2"></i>
+                <h2 class="fw-bold text-success counter" data-target="350" data-duration="2000">0</h2>
+                <p class="mb-0">Products Sold</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brands -->
+          <div class="col-6 col-md-3">
+            <div class="card shadow-sm h-100 border-0">
+              <div class="card-body">
+                <i class="bi bi-bag-fill text-warning fs-1 mb-2"></i>
+                <h2 class="fw-bold text-warning counter" data-target="150" data-duration="2000">0</h2>
+                <p class="mb-0">Top Brands</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Years -->
+          <div class="col-6 col-md-3">
+            <div class="card shadow-sm h-100 border-0">
+              <div class="card-body">
+                <i class="bi bi-award-fill text-danger fs-1 mb-2"></i>
+                <h2 class="fw-bold text-danger counter" data-target="100" data-duration="2000">0</h2>
+                <p class="mb-0">Years of Trust</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <section class="py-5 bg-light">
+      <div class="container">
+
+        <h4 class="fw-bold mb-4 text-center">Electronics Product Inventory</h4>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle text-center" id="myTable">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th>Rating</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr>
+                <td>1</td>
+                <td>Apple iPhone 15</td>
+                <td>Mobile</td>
+                <td>79,999</td>
+                <td>20</td>
+                <td>4.8</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Samsung Galaxy S23</td>
+                <td>Mobile</td>
+                <td>74,999</td>
+                <td>18</td>
+                <td>4.7</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>OnePlus Nord CE</td>
+                <td>Mobile</td>
+                <td>29,999</td>
+                <td>35</td>
+                <td>4.5</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Redmi Note 13</td>
+                <td>Mobile</td>
+                <td>18,999</td>
+                <td>0</td>
+                <td>4.3</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Realme 12 Pro</td>
+                <td>Mobile</td>
+                <td>24,999</td>
+                <td>28</td>
+                <td>4.4</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+
+              <tr>
+                <td>6</td>
+                <td>HP Pavilion i7</td>
+                <td>Laptop</td>
+                <td>74,999</td>
+                <td>12</td>
+                <td>4.6</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Dell Inspiron 15</td>
+                <td>Laptop</td>
+                <td>62,999</td>
+                <td>9</td>
+                <td>4.5</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>MacBook Air M2</td>
+                <td>Laptop</td>
+                <td>1,14,999</td>
+                <td>6</td>
+                <td>4.9</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>Lenovo IdeaPad Slim</td>
+                <td>Laptop</td>
+                <td>48,999</td>
+                <td>0</td>
+                <td>4.3</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>Acer Aspire 7</td>
+                <td>Laptop</td>
+                <td>55,999</td>
+                <td>14</td>
+                <td>4.4</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+
+              <tr>
+                <td>11</td>
+                <td>Mi 4K Smart TV</td>
+                <td>Television</td>
+                <td>41,999</td>
+                <td>10</td>
+                <td>4.5</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td>Samsung QLED TV</td>
+                <td>Television</td>
+                <td>89,999</td>
+                <td>7</td>
+                <td>4.7</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td>Sony Bravia 4K</td>
+                <td>Television</td>
+                <td>1,09,999</td>
+                <td>5</td>
+                <td>4.8</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td>LG OLED TV</td>
+                <td>Television</td>
+                <td>1,29,999</td>
+                <td>0</td>
+                <td>4.9</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <td>TCL Android TV</td>
+                <td>Television</td>
+                <td>36,999</td>
+                <td>16</td>
+                <td>4.4</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+
+              <tr>
+                <td>16</td>
+                <td>Boat Rockerz 450</td>
+                <td>Headphones</td>
+                <td>1,499</td>
+                <td>60</td>
+                <td>4.3</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>17</td>
+                <td>JBL Tune 760NC</td>
+                <td>Headphones</td>
+                <td>5,999</td>
+                <td>25</td>
+                <td>4.6</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>18</td>
+                <td>Sony WH-1000XM5</td>
+                <td>Headphones</td>
+                <td>29,999</td>
+                <td>8</td>
+                <td>4.9</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>19</td>
+                <td>Noise Cancelling Pro</td>
+                <td>Headphones</td>
+                <td>3,999</td>
+                <td>0</td>
+                <td>4.2</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+              <tr>
+                <td>20</td>
+                <td>Skullcandy Crusher</td>
+                <td>Headphones</td>
+                <td>12,999</td>
+                <td>11</td>
+                <td>4.5</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+
+              <tr>
+                <td>21</td>
+                <td>Apple Watch Series 9</td>
+                <td>Smartwatch</td>
+                <td>41,999</td>
+                <td>14</td>
+                <td>4.8</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>22</td>
+                <td>Samsung Galaxy Watch</td>
+                <td>Smartwatch</td>
+                <td>29,999</td>
+                <td>10</td>
+                <td>4.6</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>23</td>
+                <td>Noise Pro X</td>
+                <td>Smartwatch</td>
+                <td>9,999</td>
+                <td>22</td>
+                <td>4.4</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>24</td>
+                <td>Boat Xtend</td>
+                <td>Smartwatch</td>
+                <td>3,499</td>
+                <td>0</td>
+                <td>4.2</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+              <tr>
+                <td>25</td>
+                <td>Fire-Boltt Vision</td>
+                <td>Smartwatch</td>
+                <td>4,999</td>
+                <td>18</td>
+                <td>4.3</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+
+              <tr>
+                <td>26</td>
+                <td>Canon EOS 1500D</td>
+                <td>Camera</td>
+                <td>36,999</td>
+                <td>7</td>
+                <td>4.6</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>27</td>
+                <td>Nikon D5600</td>
+                <td>Camera</td>
+                <td>52,999</td>
+                <td>5</td>
+                <td>4.7</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>28</td>
+                <td>Sony Alpha A7</td>
+                <td>Camera</td>
+                <td>1,29,999</td>
+                <td>3</td>
+                <td>4.9</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>29</td>
+                <td>GoPro Hero 12</td>
+                <td>Camera</td>
+                <td>39,999</td>
+                <td>0</td>
+                <td>4.8</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+              <tr>
+                <td>30</td>
+                <td>DJI Action Cam</td>
+                <td>Camera</td>
+                <td>28,999</td>
+                <td>9</td>
+                <td>4.5</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+
+              <tr>
+                <td>31</td>
+                <td>JBL Flip 6</td>
+                <td>Speaker</td>
+                <td>6,999</td>
+                <td>20</td>
+                <td>4.6</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>32</td>
+                <td>Boat Stone 1200</td>
+                <td>Speaker</td>
+                <td>3,499</td>
+                <td>35</td>
+                <td>4.4</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>33</td>
+                <td>Sony Bluetooth Speaker</td>
+                <td>Speaker</td>
+                <td>9,999</td>
+                <td>8</td>
+                <td>4.7</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>34</td>
+                <td>Bose SoundLink</td>
+                <td>Speaker</td>
+                <td>14,999</td>
+                <td>6</td>
+                <td>4.8</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>35</td>
+                <td>Mi Portable Speaker</td>
+                <td>Speaker</td>
+                <td>2,999</td>
+                <td>0</td>
+                <td>4.3</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+
+              <tr>
+                <td>36</td>
+                <td>Logitech MX Master</td>
+                <td>Accessories</td>
+                <td>7,999</td>
+                <td>15</td>
+                <td>4.7</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>37</td>
+                <td>HP Wireless Keyboard</td>
+                <td>Accessories</td>
+                <td>2,499</td>
+                <td>30</td>
+                <td>4.4</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>38</td>
+                <td>Dell USB Mouse</td>
+                <td>Accessories</td>
+                <td>999</td>
+                <td>0</td>
+                <td>4.2</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+              <tr>
+                <td>39</td>
+                <td>Samsung SSD 1TB</td>
+                <td>Accessories</td>
+                <td>8,999</td>
+                <td>12</td>
+                <td>4.8</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>40</td>
+                <td>Seagate HDD 2TB</td>
+                <td>Accessories</td>
+                <td>5,499</td>
+                <td>17</td>
+                <td>4.5</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+
+              <tr>
+                <td>41</td>
+                <td>Mi Power Bank</td>
+                <td>Accessories</td>
+                <td>1,999</td>
+                <td>40</td>
+                <td>4.4</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>42</td>
+                <td>Boat Charging Cable</td>
+                <td>Accessories</td>
+                <td>499</td>
+                <td>55</td>
+                <td>4.3</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>43</td>
+                <td>Apple MagSafe</td>
+                <td>Accessories</td>
+                <td>4,999</td>
+                <td>10</td>
+                <td>4.6</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>44</td>
+                <td>Samsung Wireless Charger</td>
+                <td>Accessories</td>
+                <td>3,499</td>
+                <td>0</td>
+                <td>4.4</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+              <tr>
+                <td>45</td>
+                <td>Anker Fast Charger</td>
+                <td>Accessories</td>
+                <td>2,999</td>
+                <td>22</td>
+                <td>4.7</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+
+              <tr>
+                <td>46</td>
+                <td>Amazon Echo Dot</td>
+                <td>Smart Home</td>
+                <td>4,999</td>
+                <td>18</td>
+                <td>4.6</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>47</td>
+                <td>Google Nest Mini</td>
+                <td>Smart Home</td>
+                <td>3,999</td>
+                <td>14</td>
+                <td>4.5</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>48</td>
+                <td>Mi Smart Plug</td>
+                <td>Smart Home</td>
+                <td>1,499</td>
+                <td>0</td>
+                <td>4.2</td>
+                <td class="text-danger fw-bold">Out of Stock</td>
+              </tr>
+              <tr>
+                <td>49</td>
+                <td>Philips Smart Bulb</td>
+                <td>Smart Home</td>
+                <td>1,299</td>
+                <td>26</td>
+                <td>4.4</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+              <tr>
+                <td>50</td>
+                <td>TP-Link Smart Camera</td>
+                <td>Smart Home</td>
+                <td>2,999</td>
+                <td>11</td>
+                <td>4.5</td>
+                <td class="text-success fw-bold">Available</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-light pt-5">
+      <div class="container">
+        <div class="row gy-4">
+
+          <!-- Brand Info -->
+          <div class="col-md-3">
+            <h5 class="fw-bold text-warning mb-3">
+              <i class="bi bi-lightning-charge-fill me-1"></i> ElectroMart
+            </h5>
+            <p class="small">
+              Your trusted online electronics store for smartphones, laptops, accessories,
+              and exclusive deals at the best prices.
+            </p>
+            <div class="d-flex gap-3 mt-3">
+              <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <!-- Customer Care -->
+          <div class="col-md-3">
+            <h6 class="fw-bold text-warning mb-3">
+              <i class="bi bi-headset me-1"></i> Customer Care
+            </h6>
+            <ul class="list-unstyled small">
+              <li class="mb-2"><a href="#" class="footer-link">Help Center</a></li>
+              <li class="mb-2"><a href="#" class="footer-link">How to Buy</a></li>
+              <li class="mb-2"><a href="#" class="footer-link">Track Orders</a></li>
+              <li class="mb-2"><a href="#" class="footer-link">Returns & Refunds</a></li>
+              <li><a href="#" class="footer-link">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories -->
+          <div class="col-md-3">
+            <h6 class="fw-bold text-warning mb-3">
+              <i class="bi bi-grid-fill me-1"></i> Popular Categories
+            </h6>
+            <ul class="list-unstyled small">
+              <li class="mb-2"><a href="mobiles.html" class="footer-link">iPhone Series</a></li>
+              <li class="mb-2"><a href="mobiles.html" class="footer-link">Samsung Mobiles</a></li>
+              <li class="mb-2"><a href="mobiles.html" class="footer-link">Budget Phones</a></li>
+              <li class="mb-2"><a href="laptops.html" class="footer-link">Gaming Laptops</a></li>
+              <li><a href="gadgets.html" class="footer-link">Headphones & Earbuds</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="col-md-3">
+            <h6 class="fw-bold text-warning mb-3">
+              <i class="bi bi-telephone-inbound me-1"></i> Contact & Support
+            </h6>
+            <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i>Hyderabad, India</p>
+            <p class="small mb-2"><i class="bi bi-envelope-fill me-2 text-warning"></i>support@electromart.com</p>
+            <p class="small mb-3"><i class="bi bi-telephone-fill me-2 text-warning"></i>+91 98765 43210</p>
+
+            <a href="#" class="btn btn-warning btn-sm w-100 fw-semibold">
+              <i class="bi bi-chat-dots-fill me-1"></i> Live Chat Support
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Divider -->
+        <hr class="border-secondary my-4">
+
+        <!-- Bottom Footer -->
+        <div class="row align-items-center pb-3">
+          <div class="col-md-6 text-center text-md-start small">
+            © 2025 <span class="text-warning fw-semibold">ElectroMart</span>. All Rights Reserved.
+          </div>
+
+          <div class="col-md-6 text-center text-md-end">
+            <span class="me-3 fs-4 text-primary"><i class="bi bi-credit-card"></i></span>
+            <span class="me-3 fs-4 text-success"><i class="bi bi-credit-card-2-front"></i></span>
+            <span class="me-3 fs-4 text-info"><i class="bi bi-phone"></i></span>
+            <span class="me-3 fs-4 text-warning"><i class="bi bi-wallet2"></i></span>
+            <span class="fs-4 text-light"><i class="bi bi-currency-rupee"></i></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="jquery-3.7.1.min.js"></script>
+  <script src="counterup.js"></script>
+  <script src="https://cdn.datatables.net/v/dt/dt-2.3.6/datatables.min.js" integrity="sha384-18AyDs6cawP/DD9zgSqUrUeo+moSbSkFr4pe43ttGuiPDGYQitDsvTjtrDnVzrZg" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    $(".counter").counterUp();
+    $('#myTable').DataTable()
+  </script>
+</body>
+</html>

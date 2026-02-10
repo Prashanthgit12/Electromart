@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ElectroMart | Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="shortcut icon" href="assests/fav.svg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="modal fade" id="flipkartAuthModal" tabindex="-1"
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg">
+
+      <!-- HEADER -->
+      <div class="modal-header border-bottom-0 pb-0">
+        <ul class="nav nav-tabs w-100" id="flipkartAuthTab" role="tablist">
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link active fw-bold" id="login-tab"
+              data-bs-toggle="tab" data-bs-target="#login-pane"
+              type="button" role="tab">Login</button>
+          </li>
+          <li class="nav-item flex-fill text-center">
+            <button class="nav-link fw-bold" id="register-tab"
+              data-bs-toggle="tab" data-bs-target="#register-pane"
+              type="button" role="tab">Register</button>
+          </li>
+           <button class="btn btn-close" data-bs-dismiss="modal"></button>
+        </ul>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body p-4">
+        <div class="tab-content">
+
+          <!-- LOGIN -->
+          <div class="tab-pane fade show active" id="login-pane">
+            <form id="loginForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="loginMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3" id="loginPasswordDiv">
+                <input type="password" class="form-control"
+                  id="loginPassword" placeholder="Password">
+              </div>
+
+              <div class="mb-3 d-none" id="loginOtpDiv">
+                <input type="number" class="form-control"
+                  id="loginOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+          <!-- REGISTER -->
+          <div class="tab-pane fade" id="register-pane">
+            <form id="registerForm">
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regName" placeholder="Full Name" required>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" class="form-control"
+                  id="regMobile" placeholder="Mobile Number" required>
+              </div>
+
+              <div class="mb-3 d-none" id="regOtpDiv">
+                <input type="number" class="form-control"
+                  id="regOtp" placeholder="Enter OTP">
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">Register</button>
+              <button type="button"
+                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                id="resendRegOtpBtn">Resend OTP</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-top-0 justify-content-between">
+        <small class="text-muted">
+          By continuing, you agree to ElectroMart Terms & Privacy Policy.
+        </small>
+        <button class="btn btn-outline-danger d-none" id="modalLogoutBtn">
+          Logout
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div id="mainContent" style="display:none;">
+<div class="bg-warning text-dark text-center py-1 fw-bold">
+  Mega Electronics Sale! Up to 40% off. Shop Now.
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="index.html">
+      ElectroMart
+    </a>
+
+    <!-- Toggler Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Search Bar -->
+       <form class="d-flex mx-1 flex-grow-1" onsubmit="return searchProduct()">
+  <input 
+    class="form-control me-2" 
+    type="search" 
+    id="searchInput"
+    placeholder="Search for products, brands and more"
+    aria-label="Search">
+  <button class="btn btn-warning" type="submit">Search</button>
+</form>
+
+
+      <!-- Menu Items -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+ 
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Shop
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="shops.html">Shops</a></li>
+            <li><a class="dropdown-item" href="mobiles.html">Mobiles</a></li>
+            <li><a class="dropdown-item" href="laptops.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="gadgets.html">Gadgets</a></li>
+          </ul>
+        </li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+    Account
+  </a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="page.html">My Profile</a></li>
+    <li><a class="dropdown-item" href="page.html">Orders</a></li>
+    <li><a class="dropdown-item" href="page.html">Wishlist</a></li>
+    <li><a class="dropdown-item" href="page.html">Logout</a></li>
+  </ul>
+</li>
+
+
+        <li class="nav-item">
+          <a class="nav-link" href="details.html">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="bi bi-cart-fill fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              2
+            </span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="checkout.html">Checkout</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+  
+       <li class="nav-item">
+    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#flipkartAuthModal">
+    <i class="bi bi-person-fill me-1"></i>
+     </a>
+</li>
+  </a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+  <section class="py-5 bg-dark text-light text-center">
+  <div class="container">
+    <h1 class="fw-bold">Smart Gadgets Store</h1>
+    <p class="lead">Explore smart accessories, wearables & tech essentials</p>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Popular Gadgets</h3>
+
+    <div class="row g-4">
+
+      <!-- Gadget 1 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+          <img src="assests/smartwatch.jfif" class="card-img-top" alt="Smart Watch">
+          <div class="card-body">
+            <h6 class="fw-bold">Smart Watch</h6>
+            <p class="small text-muted">Fitness | Heart Rate | GPS</p>
+            <span class="fw-bold text-success">₹4,999</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gadget 2 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+          <img src="assests/gadget2.webp" class="card-img-top" alt="Wireless Earbuds">
+          <div class="card-body">
+            <h6 class="fw-bold">Wireless Earbuds</h6>
+            <p class="small text-muted">Noise Cancel | Fast Charge</p>
+            <span class="fw-bold text-success">₹2,499</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gadget 3 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+          <img src="assests/power.webp" class="card-img-top" alt="Power Bank">
+          <div class="card-body">
+            <h6 class="fw-bold">Power Bank</h6>
+            <p class="small text-muted">20000 mAh | Fast Charge</p>
+            <span class="fw-bold text-success">₹1,799</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gadget 4 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+          <img src="assests/speaker.webp" class="card-img-top" alt="Bluetooth Speaker">
+          <div class="card-body">
+            <h6 class="fw-bold">Bluetooth Speaker</h6>
+            <p class="small text-muted">Bass Boost | Waterproof</p>
+            <span class="fw-bold text-success">₹3,299</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gadget 5 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+          <img src="assests/fast.jpg" class="card-img-top" alt="Fast Charger">
+          <div class="card-body">
+            <h6 class="fw-bold">Fast Charger</h6>
+            <p class="small text-muted">65W | Type-C | Quick Charge</p>
+            <span class="fw-bold text-success">₹1,299</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gadget 6 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+          <img src="assests/w1.jpg" class="card-img-top" alt="Wireless Keyboard">
+          <div class="card-body">
+            <h6 class="fw-bold">Wireless Keyboard</h6>
+            <p class="small text-muted">Slim | Rechargeable</p>
+            <span class="fw-bold text-success">₹2,199</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gadget 7 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+          <img src="assests/mouse1.jpg" class="card-img-top" alt="Wireless Mouse">
+          <div class="card-body">
+            <h6 class="fw-bold">Wireless Mouse</h6>
+            <p class="small text-muted">Silent Click | Ergonomic</p>
+            <span class="fw-bold text-success">₹899</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gadget 8 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+          <img src="assests/web.jpg" class="card-img-top" alt="HD Webcam">
+          <div class="card-body">
+            <h6 class="fw-bold">HD Webcam</h6>
+            <p class="small text-muted">1080p | Auto Focus</p>
+            <span class="fw-bold text-success">₹2,799</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Smart Watches</h3>
+
+    <div class="row g-4">
+
+      <!-- Watch 1 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/watch1.jpg" class="card-img-top" alt="Apple Watch">
+          <div class="card-body">
+            <h6 class="fw-bold">Apple Watch Series 9</h6>
+            <p class="text-muted small">GPS | Always-On Display</p>
+            <p class="fw-bold text-success">₹41,999</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#watch1">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Watch 2 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/watch2.jpg" class="card-img-top" alt="Samsung Watch">
+          <div class="card-body">
+            <h6 class="fw-bold">Samsung Galaxy Watch 6</h6>
+            <p class="text-muted small">AMOLED | Wear OS</p>
+            <p class="fw-bold text-success">₹32,999</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#watch2">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Watch 3 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/watch3.webp" class="card-img-top" alt="boAt Watch">
+          <div class="card-body">
+            <h6 class="fw-bold">boAt Xtend Pro</h6>
+            <p class="text-muted small">Alexa | Fitness Tracking</p>
+            <p class="fw-bold text-success">₹4,499</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#watch3">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Watch 4 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/watch4.jpg" class="card-img-top" alt="Noise Watch">
+          <div class="card-body">
+            <h6 class="fw-bold">Noise ColorFit Ultra</h6>
+            <p class="text-muted small">SpO2 | AMOLED</p>
+            <p class="fw-bold text-success">₹5,999</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#watch4">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="modal fade" id="watch1" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="fw-bold">Apple Watch Series 9</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><i class="bi bi-cpu me-2"></i> S9 Chip</p>
+        <p><i class="bi bi-heart-pulse me-2"></i> ECG & Heart Rate</p>
+        <p><i class="bi bi-droplet me-2"></i> Water Resistant</p>
+        <p><i class="bi bi-battery-full me-2"></i> 18 Hours Battery</p>
+        <p><i class="bi bi-geo-alt me-2"></i> Built-in GPS</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="watch3" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="fw-bold">boAt Xtend Pro</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><i class="bi bi-mic me-2"></i> Alexa Voice Assistant</p>
+        <p><i class="bi bi-heart me-2"></i> Heart & SpO2 Monitor</p>
+        <p><i class="bi bi-run me-2"></i> 100+ Sports Modes</p>
+        <p><i class="bi bi-battery-full me-2"></i> 7 Days Battery</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="watch4" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="fw-bold">Noise ColorFit Ultra</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><i class="bi bi-display me-2"></i> AMOLED Screen</p>
+        <p><i class="bi bi-heart-pulse me-2"></i> SpO2 Tracking</p>
+        <p><i class="bi bi-water me-2"></i> IP68 Waterproof</p>
+        <p><i class="bi bi-battery me-2"></i> 5 Days Battery</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="watch2" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="fw-bold">Samsung Galaxy Watch 6</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><i class="bi bi-display me-2"></i> AMOLED Display</p>
+        <p><i class="bi bi-heart-pulse me-2"></i> BP & ECG</p>
+        <p><i class="bi bi-android me-2"></i> Wear OS</p>
+        <p><i class="bi bi-battery-half me-2"></i> 40 Hours Battery</p>
+        <p><i class="bi bi-bluetooth me-2"></i> Bluetooth Calling</p>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="py-5">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Wireless Earbuds</h3>
+
+    <div class="row g-4">
+
+      <!-- Earbud 1 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/ear1.jpg" class="card-img-top" alt="AirPods Pro">
+          <div class="card-body">
+            <h6 class="fw-bold">Apple AirPods Pro (2nd Gen)</h6>
+            <p class="text-muted small">Active Noise Cancellation</p>
+            <p class="fw-bold text-success">₹24,999</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#earbud1">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Earbud 2 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/pls.webp" class="card-img-top" alt="Samsung Buds">
+          <div class="card-body">
+            <h6 class="fw-bold">Samsung Galaxy Buds 2 Pro</h6>
+            <p class="text-muted small">Hi-Fi Sound | ANC</p>
+            <p class="fw-bold text-success">₹18,999</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#earbud2">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Earbud 3 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/bnh.webp" class="card-img-top" alt="boAt Earbuds">
+          <div class="card-body">
+            <h6 class="fw-bold">boAt Airdopes 141</h6>
+            <p class="text-muted small">42H Playback</p>
+            <p class="fw-bold text-success">₹1,499</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#earbud3">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Earbud 4 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/ear5.webp" class="card-img-top" alt="Noise Earbuds">
+          <div class="card-body">
+            <h6 class="fw-bold">Noise Buds VS104</h6>
+            <p class="text-muted small">Quad Mic | Fast Charge</p>
+            <p class="fw-bold text-success">₹2,999</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#earbud4">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="modal fade" id="earbud1" tabindex="-1" aria-labelledby="earbud1Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="earbud1Label">Apple AirPods Pro (2nd Gen) Specifications</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body row">
+        <div class="col-md-6">
+          <img src="assests/ear1.jpg" class="img-fluid rounded" alt="">
+        </div>
+        <div class="col-md-6">
+          <table class="table table-borderless">
+            <tr><th><i class="bi bi-speaker-fill me-2"></i>Type</th><td>In-ear</td></tr>
+            <tr><th><i class="bi bi-battery-full me-2"></i>Battery</th><td>6H + 24H Case</td></tr>
+            <tr><th><i class="bi bi-wifi me-2"></i>Connectivity</th><td>Bluetooth 5.3</td></tr>
+            <tr><th><i class="bi bi-mic-fill me-2"></i>Mic</th><td>Yes</td></tr>
+            <tr><th><i class="bi bi-music-note-beamed me-2"></i>Features</th><td>ANC, Transparency Mode</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary btn-sm">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Earbud 2 Modal -->
+<div class="modal fade" id="earbud2" tabindex="-1" aria-labelledby="earbud2Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="earbud2Label">Samsung Galaxy Buds 2 Pro Specifications</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body row">
+        <div class="col-md-6">
+          <img src="assests/pls.webp" class="img-fluid rounded" alt="">
+        </div>
+        <div class="col-md-6">
+          <table class="table table-borderless">
+            <tr><th><i class="bi bi-speaker-fill me-2"></i>Type</th><td>In-ear</td></tr>
+            <tr><th><i class="bi bi-battery-full me-2"></i>Battery</th><td>5H + 18H Case</td></tr>
+            <tr><th><i class="bi bi-wifi me-2"></i>Connectivity</th><td>Bluetooth 5.3</td></tr>
+            <tr><th><i class="bi bi-mic-fill me-2"></i>Mic</th><td>Yes</td></tr>
+            <tr><th><i class="bi bi-music-note-beamed me-2"></i>Features</th><td>ANC, Dolby Head Tracking</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary btn-sm">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Earbud 3 Modal -->
+<div class="modal fade" id="earbud3" tabindex="-1" aria-labelledby="earbud3Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="earbud3Label">boAt Airdopes 141 Specifications</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body row">
+        <div class="col-md-6">
+          <img src="assests/bnh.webp" class="img-fluid rounded" alt="">
+        </div>
+        <div class="col-md-6">
+          <table class="table table-borderless">
+            <tr><th><i class="bi bi-speaker-fill me-2"></i>Type</th><td>In-ear</td></tr>
+            <tr><th><i class="bi bi-battery-full me-2"></i>Battery</th><td>42H Playback</td></tr>
+            <tr><th><i class="bi bi-wifi me-2"></i>Connectivity</th><td>Bluetooth 5.2</td></tr>
+            <tr><th><i class="bi bi-mic-fill me-2"></i>Mic</th><td>Yes</td></tr>
+            <tr><th><i class="bi bi-music-note-beamed me-2"></i>Features</th><td>Fast Charging, Dual Pairing</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary btn-sm">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Earbud 4 Modal -->
+<div class="modal fade" id="earbud4" tabindex="-1" aria-labelledby="earbud4Label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="earbud4Label">Noise Buds VS104 Specifications</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body row">
+        <div class="col-md-6">
+          <img src="assests/ear5.jpg" class="img-fluid rounded" alt="">
+        </div>
+        <div class="col-md-6">
+          <table class="table table-borderless">
+            <tr><th><i class="bi bi-speaker-fill me-2"></i>Type</th><td>In-ear</td></tr>
+            <tr><th><i class="bi bi-battery-full me-2"></i>Battery</th><td>6H + 18H Case</td></tr>
+            <tr><th><i class="bi bi-wifi me-2"></i>Connectivity</th><td>Bluetooth 5.3</td></tr>
+            <tr><th><i class="bi bi-mic-fill me-2"></i>Mic</th><td>Quad Mic</td></tr>
+            <tr><th><i class="bi bi-music-note-beamed me-2"></i>Features</th><td>Fast Charging, Voice Assistant</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary btn-sm">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ================= Bluetooth Speakers Section ================= -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Bluetooth Speakers</h3>
+
+    <div class="row g-4">
+
+      <!-- Speaker 1 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/speker1.jpg" class="card-img-top" alt="JBL Speaker">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">JBL Charge 5</h6>
+            <p class="text-muted small">Powerful Bass | Waterproof</p>
+            <p class="fw-bold text-success">₹14,999</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#speaker1">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speaker 2 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/spe2.jpg" class="card-img-top" alt="Boat Speaker">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">boAt Stone 1200</h6>
+            <p class="text-muted small">14W Output | RGB Lights</p>
+            <p class="fw-bold text-success">₹3,999</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#speaker2">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speaker 3 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/spe3.jpg" class="card-img-top" alt="Sony Speaker">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Sony SRS-XB13</h6>
+            <p class="text-muted small">Extra Bass | Compact</p>
+            <p class="fw-bold text-success">₹4,490</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#speaker3">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speaker 4 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="assests/spe4.jfif" class="card-img-top" alt="Marshall Speaker">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Marshall Emberton</h6>
+            <p class="text-muted small">360° Sound | Premium</p>
+            <p class="fw-bold text-success">₹17,999</p>
+            <button class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="modal" data-bs-target="#speaker4">
+              View Specifications
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= Speaker 1 Modal ================= -->
+<div class="modal fade" id="speaker1" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="fw-bold">JBL Charge 5 Specifications</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body row">
+        <div class="col-md-6">
+          <img src="assests/speker1.jpg" class="w-100">
+        </div>
+        <div class="col-md-6">
+          <table class="table table-borderless">
+            <tr><th><i class="bi bi-volume-up-fill me-2"></i>Output</th><td>40W</td></tr>
+            <tr><th><i class="bi bi-water me-2"></i>Waterproof</th><td>IP67</td></tr>
+            <tr><th><i class="bi bi-battery-full me-2"></i>Battery</th><td>20 Hours</td></tr>
+            <tr><th><i class="bi bi-bluetooth me-2"></i>Bluetooth</th><td>5.1</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary btn-sm">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Speaker 2 Modal ================= -->
+<div class="modal fade" id="speaker2" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="fw-bold">boAt Stone 1200 Specifications</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body row">
+        <div class="col-md-6">
+          <img src="assests/spe2.jpg" class="img-fluid rounded">
+        </div>
+        <div class="col-md-6">
+          <table class="table table-borderless">
+            <tr><th><i class="bi bi-volume-up-fill me-2"></i>Output</th><td>14W</td></tr>
+            <tr><th><i class="bi bi-lightbulb me-2"></i>RGB</th><td>Yes</td></tr>
+            <tr><th><i class="bi bi-battery-full me-2"></i>Battery</th><td>9 Hours</td></tr>
+            <tr><th><i class="bi bi-bluetooth me-2"></i>Bluetooth</th><td>5.0</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary btn-sm">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Speaker 3 Modal ================= -->
+<div class="modal fade" id="speaker3" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="fw-bold">Sony SRS-XB13 Specifications</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+        <div class="col-md-6">
+          <img src="assests/spe3.jpg" class="img-fluid rounded">
+        </div>
+        <div class="col-md-6">
+          <table class="table table-borderless">
+            <tr><th><i class="bi bi-volume-up-fill me-2"></i>Extra Bass</th><td>Yes</td></tr>
+            <tr><th><i class="bi bi-water me-2"></i>Waterproof</th><td>IP67</td></tr>
+            <tr><th><i class="bi bi-battery-full me-2"></i>Battery</th><td>16 Hours</td></tr>
+            <tr><th><i class="bi bi-bluetooth me-2"></i>Bluetooth</th><td>5.0</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary btn-sm">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= Speaker 4 Modal ================= -->
+<div class="modal fade" id="speaker4" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="fw-bold">Marshall Emberton Specifications</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body row">
+        <div class="col-md-6">
+          <img src="assests/spe4.jfif" class="img-fluid rounded">
+        </div>
+        <div class="col-md-6">
+          <table class="table table-borderless">
+            <tr><th><i class="bi bi-volume-up-fill me-2"></i>Sound</th><td>360° Audio</td></tr>
+            <tr><th><i class="bi bi-water me-2"></i>Waterproof</th><td>IPX7</td></tr>
+            <tr><th><i class="bi bi-battery-full me-2"></i>Battery</th><td>20 Hours</td></tr>
+            <tr><th><i class="bi bi-bluetooth me-2"></i>Bluetooth</th><td>5.0</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary btn-sm">Order Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Why Buy Gadgets From Us</h3>
+
+    <div class="row g-4 text-center">
+
+      <!-- Feature 1 -->
+      <div class="col-md-3">
+        <div class="p-4 bg-white shadow-sm rounded h-100">
+          <i class="bi bi-shield-check text-primary fs-1 mb-3"></i>
+          <h6 class="fw-bold">100% Genuine Products</h6>
+          <p class="small text-muted">
+            All gadgets are original and quality checked before delivery.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="col-md-3">
+        <div class="p-4 bg-white shadow-sm rounded h-100">
+          <i class="bi bi-truck text-success fs-1 mb-3"></i>
+          <h6 class="fw-bold">Fast & Secure Delivery</h6>
+          <p class="small text-muted">
+            Quick delivery with safe packaging across India.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="col-md-3">
+        <div class="p-4 bg-white shadow-sm rounded h-100">
+          <i class="bi bi-cash-coin text-warning fs-1 mb-3"></i>
+          <h6 class="fw-bold">Best Price Guarantee</h6>
+          <p class="small text-muted">
+            Get the best deals and offers on top gadgets.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="col-md-3">
+        <div class="p-4 bg-white shadow-sm rounded h-100">
+          <i class="bi bi-headset text-danger fs-1 mb-3"></i>
+          <h6 class="fw-bold">24/7 Customer Support</h6>
+          <p class="small text-muted">
+            Dedicated support for all your gadget-related queries.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Best Deals of the Week</h3>
+
+    <div class="row g-4">
+
+      <!-- Deal 1 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <span class="badge bg-danger position-absolute m-2">30% OFF</span>
+          <img src="assests/smartwatch.jfif" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Smart Fitness Watch</h6>
+            <p class="small text-muted">Heart Rate | SpO2 | Sleep</p>
+            <p class="mb-1">
+              <del class="text-muted">₹6,999</del>
+              <span class="fw-bold text-success">₹4,899</span>
+            </p>
+           <button class="btn btn-outline-primary btn-sm w-100 grab-deal"
+  data-product="Smart Fitness Watch"
+  data-price="4899" data-bs-target="#dealModal" data-bs-toggle="modal">
+  Grab Deal
+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 2 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <span class="badge bg-danger position-absolute m-2">25% OFF</span>
+          <img src="assests/ancs.webp" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">ANC Earbuds</h6>
+            <p class="small text-muted">Noise Cancel | 40H Playtime</p>
+            <p class="mb-1">
+              <del class="text-muted">₹3,999</del>
+              <span class="fw-bold text-success">₹2,999</span>
+            </p>
+            <button class="btn btn-outline-primary btn-sm w-100 grab-deal"
+  data-product="ANC Earbuds"
+  data-price="2999" data-bs-target="#dealModal" data-bs-toggle="modal">
+  Grab Deal
+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 3 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <span class="badge bg-danger position-absolute m-2">40% OFF</span>
+          <img src="assests/pl.webp" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">20000 mAh Power Bank</h6>
+            <p class="small text-muted">Fast Charging | Dual USB</p>
+            <p class="mb-1">
+              <del class="text-muted">₹2,999</del>
+              <span class="fw-bold text-success">₹1,799</span>
+            </p>
+           <button class="btn btn-outline-primary btn-sm w-100 grab-deal"
+  data-product="20000 mAh Power Bank"
+  data-price="1799" data-bs-target="#dealModal" data-bs-toggle="modal">
+  Grab Deal
+</button>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 4 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <span class="badge bg-danger position-absolute m-2">20% OFF</span>
+          <img src="assests/spe3.jpg" class="card-img-top" alt="">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Bluetooth Speaker</h6>
+            <p class="small text-muted">Deep Bass | Waterproof</p>
+            <p class="mb-1">
+              <del class="text-muted">₹4,199</del>
+              <span class="fw-bold text-success">₹3,299</span>
+            </p>
+            <button class="btn btn-outline-primary btn-sm w-100 grab-deal"
+  data-product="Bluetooth Speaker"
+  data-price="3299" data-bs-target="#dealModal" data-bs-toggle="modal">
+  Grab Deal
+</button>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="modal fade" id="dealModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Grab Deal</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p id="dealInfo" class="fw-semibold text-success"></p>
+
+        <form id="dealForm" novalidate>
+
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="dealName" placeholder="Name" required>
+            <label>Full Name</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="tel" class="form-control" id="dealPhone" placeholder="Phone" required>
+            <label>Mobile Number</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <textarea class="form-control" id="dealAddress" placeholder="Address" style="height:90px" required></textarea>
+            <label>Delivery Address</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <select class="form-select" id="dealQty">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <label>Quantity</label>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-success" id="confirmDeal">
+  <i class="bi bi-check-circle"></i> Confirm Deal
+</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-4">Top Gadget Brands</h3>
+
+    <div class="brand-marquee overflow-hidden position-relative">
+      <div class="brand-track d-flex">
+
+        <!-- Brand 1 -->
+        <div class="brand-item text-center">
+          <img src="assests/apple.png" class="img-fluid mb-2" alt="Apple">
+          <p class="small fw-bold mb-0">Apple</p>
+        </div>
+
+        <!-- Brand 2 -->
+        <div class="brand-item text-center">
+          <img src="assests/logo1.png" class="img-fluid mb-2" alt="Samsung">
+          <p class="small fw-bold mb-0">Samsung</p>
+        </div>
+
+        <!-- Brand 3 -->
+        <div class="brand-item text-center">
+          <img src="assests/jbl.png" class="img-fluid mb-2" alt="JBL">
+          <p class="small fw-bold mb-0">JBL</p>
+        </div>
+
+        <!-- Brand 4 -->
+        <div class="brand-item text-center">
+          <img src="assests/bo.png" class="img-fluid mb-2" alt="boAt">
+          <p class="small fw-bold mb-0">boAt</p>
+        </div>
+
+        <!-- Brand 5 -->
+        <div class="brand-item text-center">
+          <img src="assests/Sony.png" class="img-fluid mb-2" alt="Sony">
+          <p class="small fw-bold mb-0">Sony</p>
+        </div>
+
+        <!-- Brand 6 -->
+        <div class="brand-item text-center">
+          <img src="assests/lg.webp" class="img-fluid mb-2" alt="LG">
+          <p class="small fw-bold mb-0">LG</p>
+        </div>
+
+        <!-- Duplicate for smooth infinite scroll -->
+        <div class="brand-item text-center">
+          <img src="assests/apple.png" class="img-fluid mb-2" alt="Apple">
+          <p class="small fw-bold mb-0">Apple</p>
+        </div>
+
+        <div class="brand-item text-center">
+          <img src="assests/logo1.png" class="img-fluid mb-2" alt="Samsung">
+          <p class="small fw-bold mb-0">Samsung</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold text-center mb-2">Wearables & Audio</h3>
+    <p class="text-center text-muted mb-5">
+      Smart tech to track your health, enjoy music, and power your lifestyle
+    </p>
+
+    <div class="row g-4 text-center">
+
+      <!-- Fitness Bands -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4 border-0">
+          <div class="mb-3">
+            <i class="bi bi-watch fs-1 text-primary"></i>
+          </div>
+          <h6 class="fw-bold">Fitness Bands</h6>
+          <p class="small text-muted">
+            Steps, calories, sleep & heart rate tracking
+          </p>
+        </div>
+      </div>
+
+      <!-- Smart Watches -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4 border-0">
+          <div class="mb-3">
+            <i class="bi bi-smartwatch fs-1 text-success"></i>
+          </div>
+          <h6 class="fw-bold">Smart Watches</h6>
+          <p class="small text-muted">
+            Calls, notifications & health monitoring
+          </p>
+        </div>
+      </div>
+
+      <!-- Headphones -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4 border-0">
+          <div class="mb-3">
+            <i class="bi bi-headphones fs-1 text-danger"></i>
+          </div>
+          <h6 class="fw-bold">Headphones</h6>
+          <p class="small text-muted">
+            Studio sound, ANC & long battery life
+          </p>
+        </div>
+      </div>
+
+      <!-- Wireless Earbuds -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4 border-0">
+          <div class="mb-3">
+            <i class="bi bi-earbuds fs-1 text-warning"></i>
+          </div>
+          <h6 class="fw-bold">Wireless Earbuds</h6>
+          <p class="small text-muted">
+            Compact design with immersive audio
+          </p>
+        </div>
+      </div>
+
+      <!-- Smart Speakers -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4 border-0">
+          <div class="mb-3">
+            <i class="bi bi-speaker fs-1 text-info"></i>
+          </div>
+          <h6 class="fw-bold">Smart Speakers</h6>
+          <p class="small text-muted">
+            Voice assistant & smart home control
+          </p>
+        </div>
+      </div>
+
+      <!-- Gaming Audio -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4 border-0">
+          <div class="mb-3">
+            <i class="bi bi-controller fs-1 text-secondary"></i>
+          </div>
+          <h6 class="fw-bold">Gaming Audio</h6>
+          <p class="small text-muted">
+            Surround sound for immersive gaming
+          </p>
+        </div>
+      </div>
+
+      <!-- Bluetooth Speakers -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4 border-0">
+          <div class="mb-3">
+            <i class="bi bi-volume-up-fill fs-1 text-primary"></i>
+          </div>
+          <h6 class="fw-bold">Bluetooth Speakers</h6>
+          <p class="small text-muted">
+            Loud bass, party & outdoor ready
+          </p>
+        </div>
+      </div>
+
+      <!-- Accessories -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm p-4 border-0">
+          <div class="mb-3">
+            <i class="bi bi-usb-plug fs-1 text-success"></i>
+          </div>
+          <h6 class="fw-bold">Audio Accessories</h6>
+          <p class="small text-muted">
+            Chargers, cases & replacement bands
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<footer class="bg-dark text-light pt-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Brand Info -->
+      <div class="col-md-3">
+        <h5 class="fw-bold text-warning mb-3">
+          <i class="bi bi-lightning-charge-fill me-1"></i> ElectroMart
+        </h5>
+        <p class="small">
+          Your trusted online electronics store for smartphones, laptops, accessories,
+          and exclusive deals at the best prices.
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-light fs-5 footer-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Customer Care -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-headset me-1"></i> Customer Care
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="footer-link">Help Center</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">How to Buy</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Track Orders</a></li>
+          <li class="mb-2"><a href="#" class="footer-link">Returns & Refunds</a></li>
+          <li><a href="#" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+     <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-grid-fill me-1"></i> Popular Categories
+        </h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">iPhone Series</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Samsung Mobiles</a></li>
+          <li class="mb-2"><a href="mobiles.html" class="footer-link">Budget Phones</a></li>
+          <li class="mb-2"><a href="laptops.html" class="footer-link">Gaming Laptops</a></li>
+          <li><a href="gadgets.html" class="footer-link">Headphones & Earbuds</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h6 class="fw-bold text-warning mb-3">
+          <i class="bi bi-telephone-inbound me-1"></i> Contact & Support
+        </h6>
+        <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i>Hyderabad, India</p>
+        <p class="small mb-2"><i class="bi bi-envelope-fill me-2 text-warning"></i>support@electromart.com</p>
+        <p class="small mb-3"><i class="bi bi-telephone-fill me-2 text-warning"></i>+91 98765 43210</p>
+
+        <a href="#" class="btn btn-warning btn-sm w-100 fw-semibold">
+          <i class="bi bi-chat-dots-fill me-1"></i> Live Chat Support
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-secondary my-4">
+
+    <!-- Bottom Footer -->
+    <div class="row align-items-center pb-3">
+      <div class="col-md-6 text-center text-md-start small">
+        © 2025 <span class="text-warning fw-semibold">ElectroMart</span>. All Rights Reserved.
+      </div>
+
+      <div class="col-md-6 text-center text-md-end">
+        <span class="me-3 fs-4 text-primary"><i class="bi bi-credit-card"></i></span>
+        <span class="me-3 fs-4 text-success"><i class="bi bi-credit-card-2-front"></i></span>
+        <span class="me-3 fs-4 text-info"><i class="bi bi-phone"></i></span>
+        <span class="me-3 fs-4 text-warning"><i class="bi bi-wallet2"></i></span>
+        <span class="fs-4 text-light"><i class="bi bi-currency-rupee"></i></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
